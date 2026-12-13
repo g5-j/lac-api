@@ -2,7 +2,17 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(".work/assetripper-export/ExportedProject/Assets")
+EXPORT_ROOT = pathlib.Path(".work/assetripper-export")
+ROOT = None
+
+def locate_assets_root():
+    if not EXPORT_ROOT.exists():
+        return None
+    candidates = [p for p in EXPORT_ROOT.rglob("Assets") if p.is_dir()]
+    candidates.sort(key=lambda p: (len(p.parts), str(p)))
+    if candidates:
+        return candidates[0]
+    return EXPORT_ROOT
 OUTPUT = pathlib.Path("analysis/latest/assetripper-serialized-components.json")
 DOC_HEADER = re.compile(r"^--- !u!(\d+) &(-?\d+)", re.M)
 GUID_RE = re.compile(r"(?m)^guid: ([0-9a-f]{32})$")
@@ -29,8 +39,10 @@ def lines_matching(body, pattern):
     ]
 
 def main():
+    global ROOT
+    ROOT = locate_assets_root()
     meta_by_guid = {}
-    if ROOT.exists():
+    if ROOT and ROOT.exists():
         for meta in ROOT.rglob("*.meta"):
             try:
                 match = GUID_RE.search(meta.read_text(encoding="utf-8", errors="replace"))
@@ -184,7 +196,9 @@ def main():
     ]
     report = {
         "method": "AssetRipper Unity YAML full MonoBehaviour and prefab modification scan",
-        "assets_root_exists": ROOT.exists(),
+        "assets_root_exists": bool(ROOT and ROOT.exists()),
+        "assets_root": str(ROOT) if ROOT else None,
+        "export_root_exists": EXPORT_ROOT.exists(),
         "files_scanned": files_scanned,
         "meta_guid_count": len(meta_by_guid),
         "serverlist_gameobjects": server_objects,
