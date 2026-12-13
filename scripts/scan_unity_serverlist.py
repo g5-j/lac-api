@@ -4,13 +4,13 @@ import re
 
 EXPORT_ROOT = pathlib.Path(".work/assetripper-export")
 OUTPUT = pathlib.Path("analysis/latest/assetripper-serialized-components.json")
-DOC_HEADER = re.compile(r"^--- !u!(\\d+) &(-?\\d+)", re.M)
+DOC_HEADER = re.compile(r"^--- !u!(\d+) &(-?\d+)", re.M)
 GUID_RE = re.compile(r"(?m)^guid: ([0-9a-f]{32})$")
-SCRIPT_RE = re.compile(r"m_Script:\\s*\\{fileID:\\s*(-?\\d+),\\s*guid:\\s*([0-9a-f]{32})")
-GAME_OBJECT_RE = re.compile(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)")
-TARGET_FIELDS = re.compile(r"^\\s*(getServerURL|createServerURL|deleteServerURL|ips)\\s*:", re.I)
+SCRIPT_RE = re.compile(r"m_Script:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([0-9a-f]{32})")
+GAME_OBJECT_RE = re.compile(r"m_GameObject:\s*\{fileID:\s*(-?\d+)")
+TARGET_FIELDS = re.compile(r"^\s*(getServerURL|createServerURL|deleteServerURL|ips)\s*:", re.I)
 SERVER_CONTEXT = re.compile(r"server|browser|multiplayer|online|network|internet|public", re.I)
-URL_RE = re.compile(r"https?://|\\.php(?:[?\\s]|$)", re.I)
+URL_RE = re.compile(r"https?://|\.php(?:[?\s]|$)", re.I)
 TEXT_ASSET_EXTENSIONS = {".txt", ".json", ".xml", ".csv", ".ini", ".cfg", ".config", ".yaml", ".yml"}
 TEXT_ASSET_CONTEXT = re.compile(
     r"server.?list|server.?browser|server.?data|server.?url|"
@@ -98,7 +98,7 @@ def main():
                     if class_id == 1:
                         name_match = re.search(r"(?m)^  m_Name: (.*)$", body)
                         name = name_match.group(1).strip() if name_match else ""
-                        refs = re.findall(r"(?m)^  - component: \\{fileID: (-?\\d+)\\}", body)
+                        refs = re.findall(r"(?m)^  - component: \{fileID: (-?\d+)\}", body)
                         objects[file_id] = {"name": name, "components": refs, "body": body}
 
                 for class_id, file_id, body in docs:
@@ -195,10 +195,10 @@ def main():
                                 })
 
                     if class_id == 1001:
-                        source_guid = re.search(r"m_SourcePrefab:.*guid:\\s*([0-9a-f]{32})", body)
+                        source_guid = re.search(r"m_SourcePrefab:.*guid:\s*([0-9a-f]{32})", body)
                         modifications = []
                         for match in re.finditer(
-                            r"(?ms)^    - target:.*?^      propertyPath: (.*?)\\n      value: (.*?)\\n      objectReference: (.*?)(?=^    - target:|^  m_RemovedComponents:|\\Z)",
+                            r"(?ms)^    - target:.*?^      propertyPath: (.*?)\n      value: (.*?)\n      objectReference: (.*?)(?=^    - target:|^  m_RemovedComponents:|\Z)",
                             body
                         ):
                             prop, value, object_ref = [part.strip() for part in match.groups()]
