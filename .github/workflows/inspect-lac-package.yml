@@ -271,6 +271,99 @@ jobs:
               print(json.dumps(hit, ensure_ascii=False))
           PY
 
+      - name: Analyze Unity assets with official AssetRipper
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/assetripper .work/assetripper-export analysis/latest
+          ASSETRIPPER_URL='https://github.com/AssetRipper/AssetRipper/releases/download/2.0.0/AssetRipper_linux_x64.tar.xz'
+          ASSETRIPPER_SHA256='6f5d4352d36795b944243eb3ec790ec37dbca6d6756e52605bc8616e042d384e'
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 --max-time 600 \
+            "$ASSETRIPPER_URL" --output .work/assetripper.tar.xz
+          echo "$ASSETRIPPER_SHA256  .work/assetripper.tar.xz" | sha256sum --check
+          tar -xJf .work/assetripper.tar.xz -C .work/assetripper
+          ASSETRIPPER_BIN="$(find .work/assetripper -maxdepth 3 -type f -name 'AssetRipper.GUI.Free' -print -quit)"
+          if [ -z "$ASSETRIPPER_BIN" ]; then
+            ASSETRIPPER_BIN="$(find .work/assetripper -maxdepth 3 -type f -name 'AssetRipper*' -perm -u+x -print -quit)"
+          fi
+          test -n "$ASSETRIPPER_BIN"
+          chmod +x "$ASSETRIPPER_BIN"
+          "$ASSETRIPPER_BIN" --headless --port 18765 --log false \
+            > .work/assetripper.log 2>&1 &
+          ASSETRIPPER_PID=$!
+          cleanup_assetripper() {
+            kill "$ASSETRIPPER_PID" 2>/dev/null || true
+            wait "$ASSETRIPPER_PID" 2>/dev/null || true
+          }
+          trap cleanup_assetripper EXIT
+          READY=false
+          for attempt in $(seq 1 90); do
+            if curl --silent --fail http://127.0.0.1:18765/ >/dev/null; then
+              READY=true
+              break
+            fi
+            if ! kill -0 "$ASSETRIPPER_PID" 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          if [ "$READY" != true ]; then
+            cat .work/assetripper.log || true
+            echo 'AssetRipper did not start its local API.' >&2
+            exit 1
+          fi
+          curl --silent --show-error --fail --location \
+            --request POST --data-urlencode "Path=$GITHUB_WORKSPACE/.work/unity-assets" \
+            http://127.0.0.1:18765/LoadFolder -o .work/assetripper-load-response.txt
+          curl --silent --show-error --fail --location \
+            --request POST --data-urlencode "Path=$GITHUB_WORKSPACE/.work/assetripper-export" \
+            http://127.0.0.1:18765/Export/UnityProject -o .work/assetripper-export-response.txt
+          cp .work/assetripper.log analysis/latest/assetripper.log 2>/dev/null || true
+          python3 - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('.work/assetripper-export')
+          report_path = pathlib.Path('analysis/latest/assetripper-server-list-scan.json')
+          patterns = re.compile(
+              r'getServerURL|createServerURL|deleteServerURL|ServerListAccess|'
+              r'ServerData\\.php|lacrimesonline|server.?list|https?://',
+              re.I
+          )
+          files_scanned = 0
+          matches = []
+          errors = []
+          if root.exists():
+              for path in root.rglob('*'):
+                  if not path.is_file() or path.stat().st_size > 20_000_000:
+                      continue
+                  try:
+                      data = path.read_text(encoding='utf-8', errors='replace')
+                      files_scanned += 1
+                      for number, line in enumerate(data.splitlines(), 1):
+                          if patterns.search(line):
+                              matches.append({
+                                  'file': str(path.relative_to(root)),
+                                  'line': number,
+                                  'text': line[:3000]
+                              })
+                  except Exception as exc:
+                      errors.append({'file': str(path), 'error': str(exc)[:300]})
+          report = {
+              'tool': 'AssetRipper 2.0.0 official Linux x64 release',
+              'input': '.work/unity-assets',
+              'export_mode': 'UnityProject',
+              'export_directory_exists': root.exists(),
+              'files_scanned': files_scanned,
+              'candidate_match_count': len(matches),
+              'matches': matches[:5000],
+              'errors': errors[:100]
+          }
+          report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
+          print(json.dumps({k: v for k, v in report.items() if k != 'matches'}, indent=2))
+          for item in matches[:200]:
+              print(json.dumps(item, ensure_ascii=False))
+          PY
+          cat .work/assetripper.log | tail -n 120 || true
+
       - name: Build v39-compatible Il2CppDumper CLI
         if: env.CAN_DUMP == 'true'
         shell: bash
