@@ -59,7 +59,7 @@ jobs:
                                   'size': len(data),
                                   'sha256': digest(data),
                               }
-                              if name == 'libil2cpp.so' and data[:4] == b'\\x7fELF' and len(data) >= 20:
+                              if name == 'libil2cpp.so' and data[:4] == b'\x7fELF' and len(data) >= 20:
                                   endian = '<' if data[5] == 1 else '>' if data[5] == 2 else None
                                   machine = struct.unpack(endian + 'H', data[18:20])[0] if endian else None
                                   item['architecture'] = {183: 'AArch64', 40: 'ARM', 62: 'x86_64', 3: 'x86'}.get(machine, 'unknown')
