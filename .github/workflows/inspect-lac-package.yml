@@ -2,6 +2,11 @@ name: Inspect latest LAC package
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/inspect-lac-package.yml'
 
 permissions:
   contents: write
