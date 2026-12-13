@@ -201,13 +201,75 @@ jobs:
               find .work/unity-assets -type f -print0 |
                 while IFS= read -r -d '' f; do
                   strings -a -n 6 "$f" 2>/dev/null |
-                    rg -i 'https?://|ServerListAccess|getServerURL|createServerURL|deleteServerURL|ServerData\.php|lacrimesonline|server.?list|server.?data' |
+                    { rg -i 'https?://|ServerListAccess|getServerURL|createServerURL|deleteServerURL|ServerData\.php|lacrimesonline|server.?list|server.?data' || true; } |
                     sed "s#^#$(basename "$f"): #"
                 done
             fi
           } | sort -u > analysis/latest/unity-asset-string-hits.txt
           echo "Candidate string hits: $(wc -l < analysis/latest/unity-asset-string-hits.txt)"
           sed -n '1,500p' analysis/latest/unity-asset-string-hits.txt
+
+      - name: Parse Unity serialized assets with UnityPy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check UnityPy
+          python3 - <<'PY'
+          import json, pathlib, re
+          import UnityPy
+
+          root = pathlib.Path('.work/unity-assets')
+          output = pathlib.Path('analysis/latest/unitypy-mono-behaviours.json')
+          hits, errors = [], []
+          scanned = 0
+
+          def walk(value, path=''):
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      child_path = f'{path}.{key}' if path else str(key)
+                      yield from walk(child, child_path)
+              elif isinstance(value, (list, tuple)):
+                  for index, child in enumerate(value):
+                      yield from walk(child, f'{path}[{index}]')
+              else:
+                  yield path, value
+
+          for file in root.rglob('*'):
+              if not file.is_file():
+                  continue
+              try:
+                  env = UnityPy.load(str(file))
+                  scanned += 1
+                  for obj in env.objects:
+                      if obj.type.name != 'MonoBehaviour':
+                          continue
+                      try:
+                          tree = obj.read_typetree()
+                      except Exception as exc:
+                          errors.append({'file': str(file), 'type': 'MonoBehaviour', 'error': str(exc)[:500]})
+                          continue
+                      fields = []
+                      for field, value in walk(tree):
+                          value_text = str(value)
+                          if re.search(r'getserverurl|createserverurl|deleteserverurl|serverlistaccess|server.?url|https?://|lacrimesonline', field + ' ' + value_text, re.I):
+                              fields.append({'field': field, 'value': value_text[:2000]})
+                      if fields:
+                          hits.append({'file': str(file), 'path_id': getattr(obj, 'path_id', None), 'fields': fields})
+              except Exception as exc:
+                  errors.append({'file': str(file), 'error': str(exc)[:500]})
+
+          result = {
+              'method': 'UnityPy serialized Unity asset and MonoBehaviour typetree scan',
+              'files_scanned': scanned,
+              'relevant_monobehaviours': len(hits),
+              'hits': hits,
+              'errors': errors[:200]
+          }
+          output.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding='utf-8')
+          print(json.dumps({k: v for k, v in result.items() if k != 'hits'}, indent=2))
+          for hit in hits:
+              print(json.dumps(hit, ensure_ascii=False))
+          PY
 
       - name: Build v39-compatible Il2CppDumper CLI
         if: env.CAN_DUMP == 'true'
