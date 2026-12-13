@@ -1,0 +1,19 @@
+
+# Unity serialized asset string scan
+Read-only scan of files extracted from the game OBB. These are candidate references, not proof of active endpoints.
+data.unity3d:  (http://
+data.unity3d: Copyright 2011 The Pacifico Project Authors (https://github.com/Fonthausen/8
+data.unity3d: Ltd.Dalton Maag Ltdhttp://www.d
+data.unity3d: _ServerList_DARK
+data.unity3d: http://
+data.unity3d: http://www.
+data.unity3d: http://www.a
+data.unity3d: http://www.b
+data.unity3d: http://www.hanodedphotography.com!
+data.unity3d: http://www.ko
+data.unity3d: http://www.sansoxygen.com
+data.unity3d: https://lacrimesonline.com/news/social-direct.txt;
+data.unity3d: https://www.youtube.com/channel/UCbJuJ1odSCSly21j0mLOJ8g
+data.unity3d: https://www.youtube.com/channel/UCh-P0NPtW8nE2tR-LLpys6Q
+data.unity3d: the description is null, something bad happened to the server database R.I.P
+data.unity3d: yellow>lacrimesonline.com/doc.html
