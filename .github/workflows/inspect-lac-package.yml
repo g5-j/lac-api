@@ -288,7 +288,7 @@ jobs:
           fi
           test -n "$ASSETRIPPER_BIN"
           chmod +x "$ASSETRIPPER_BIN"
-          "$ASSETRIPPER_BIN" --headless --port 18765 --log false \
+          "$ASSETRIPPER_BIN" --headless --port 18765 \
             > .work/assetripper.log 2>&1 &
           ASSETRIPPER_PID=$!
           cleanup_assetripper() {
