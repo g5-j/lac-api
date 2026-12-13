@@ -312,12 +312,27 @@ jobs:
             echo 'AssetRipper did not start its local API.' >&2
             exit 1
           fi
-          curl --silent --show-error --fail --location \
-            --request POST --data-urlencode "Path=$GITHUB_WORKSPACE/.work/unity-assets" \
-            http://127.0.0.1:18765/LoadFolder -o .work/assetripper-load-response.txt
-          curl --silent --show-error --fail --location \
-            --request POST --data-urlencode "Path=$GITHUB_WORKSPACE/.work/assetripper-export" \
-            http://127.0.0.1:18765/Export/UnityProject -o .work/assetripper-export-response.txt
+          post_form() {
+            local endpoint="$1"
+            local path_value="$2"
+            local response_file="$3"
+            local status
+            status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
+              --request POST \
+              --header 'Content-Type: application/x-www-form-urlencoded' \
+              --data-urlencode "Path=$path_value" \
+              "http://127.0.0.1:18765$endpoint")"
+            echo "AssetRipper POST $endpoint returned HTTP $status"
+            cat "$response_file" || true
+            echo
+            if [ "$status" != "302" ] && [ "$status" != "303" ] && [ "$status" != "200" ]; then
+              cat .work/assetripper.log || true
+              echo "AssetRipper request failed: $endpoint (HTTP $status)" >&2
+              return 1
+            fi
+          }
+          post_form '/LoadFolder' "$GITHUB_WORKSPACE/.work/unity-assets" .work/assetripper-load-response.txt
+          post_form '/Export/UnityProject' "$GITHUB_WORKSPACE/.work/assetripper-export" .work/assetripper-export-response.txt
           cp .work/assetripper.log analysis/latest/assetripper.log 2>/dev/null || true
           python3 - <<'PY'
           import json, pathlib, re
