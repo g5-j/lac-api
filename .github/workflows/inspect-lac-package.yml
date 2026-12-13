@@ -30,13 +30,23 @@ jobs:
           mkdir -p .work/extracted .work/dumper-output analysis/latest
           sudo apt-get update
           sudo apt-get install -y unzip ripgrep
-          curl --fail --location --retry 3 --retry-delay 3 \
-            --connect-timeout 30 --max-time 900 \
-            --user-agent 'Mozilla/5.0' \
-            'https://d.apkpure.com/b/XAPK/com.MA.LAC?version=latest' \
-            --output .work/lac-latest.xapk
+          URL='https://d.apkpure.com/b/XAPK/com.MA.LAC?version=latest'
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
+          rm -f .work/lac-latest.xapk
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --connect-timeout 30 --max-time 1800 \
+            --user-agent "$UA" \
+            --header 'Accept: application/vnd.android.package-archive,application/octet-stream,*/*' \
+            --header 'Accept-Language: en-US,en;q=0.9' \
+            --referer 'https://apkpure.com/' \
+            "$URL" --output .work/lac-latest.xapk
           test -s .work/lac-latest.xapk
-          unzip -t .work/lac-latest.xapk
+          if ! unzip -t .work/lac-latest.xapk; then
+            echo 'APKPure response was not a valid XAPK archive.' >&2
+            file .work/lac-latest.xapk || true
+            head -c 1000 .work/lac-latest.xapk | strings || true
+            exit 1
+          fi
 
       - name: Extract IL2CPP files and identify metadata state
         id: extract
