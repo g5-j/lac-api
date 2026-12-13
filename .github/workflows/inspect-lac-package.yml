@@ -162,6 +162,53 @@ jobs:
           PY
           cat .work/extraction.env >> "$GITHUB_ENV"
 
+      - name: Extract Unity assets and scan serialized server-list references
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/unity-assets analysis/latest
+          python3 - <<'PY'
+          import io, pathlib, zipfile
+          outer_path = pathlib.Path('.work/lac-latest.xapk')
+          out = pathlib.Path('.work/unity-assets')
+          count = 0
+          with zipfile.ZipFile(outer_path) as outer:
+              for item in outer.infolist():
+                  if not item.filename.lower().endswith('.obb'):
+                      continue
+                  try:
+                      with zipfile.ZipFile(io.BytesIO(outer.read(item))) as obb:
+                          for member in obb.infolist():
+                              if member.is_dir():
+                                  continue
+                              name = pathlib.PurePosixPath(member.filename)
+                              if '..' in name.parts or name.is_absolute():
+                                  continue
+                              target = out / name
+                              target.parent.mkdir(parents=True, exist_ok=True)
+                              target.write_bytes(obb.read(member))
+                              count += 1
+                  except zipfile.BadZipFile:
+                      print(f'Skipped non-ZIP OBB: {item.filename}')
+          print(f'Extracted {count} OBB entries for read-only asset inspection.')
+          PY
+          {
+            echo '# Unity serialized asset string scan'
+            echo
+            echo 'Read-only scan of files extracted from the game OBB. These are candidate references, not proof of active endpoints.'
+            echo
+            if [ -d .work/unity-assets ]; then
+              find .work/unity-assets -type f -print0 |
+                while IFS= read -r -d '' f; do
+                  strings -a -n 6 "$f" 2>/dev/null |
+                    rg -i 'https?://|ServerListAccess|getServerURL|createServerURL|deleteServerURL|ServerData\.php|lacrimesonline|server.?list|server.?data' |
+                    sed "s#^#$(basename "$f"): #"
+                done
+            fi
+          } | sort -u > analysis/latest/unity-asset-string-hits.txt
+          echo "Candidate string hits: $(wc -l < analysis/latest/unity-asset-string-hits.txt)"
+          sed -n '1,500p' analysis/latest/unity-asset-string-hits.txt
+
       - name: Build v39-compatible Il2CppDumper CLI
         if: env.CAN_DUMP == 'true'
         shell: bash
