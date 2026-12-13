@@ -1,0 +1,6 @@
+# IL2CPP analysis
+
+Generated from directly readable IL2CPP binary and metadata.
+
+## Server / multiplayer / networking keyword matches
+

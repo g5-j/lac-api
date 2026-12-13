@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-13T16:50:38.771143+00:00",
+  "package": "com.MA.LAC",
+  "source": "APKPure latest XAPK URL",
+  "xapk_size": 502172574,
+  "xapk_sha256": "ff2e31068031dd5d1427dbea73087fb0add9bc15378fc1fb15096ec277e2d27c",
+  "embedded_apk_obb_count": 2,
+  "selected_unity_files": {
+    "libil2cpp.so": {
+      "file": ".work/extracted/libil2cpp.so",
+      "container": "com.MA.LAC.apk",
+      "internal_path": "lib/arm64-v8a/libil2cpp.so",
+      "size": 50849904,
+      "sha256": "f25415354f3d03e1371f8e978133a12eead385e914461f04a3c4463a87d2a3a9",
+      "architecture": "AArch64",
+      "elf_class": "64-bit",
+      "valid_elf": true
+    },
+    "global-metadata.dat": {
+      "file": ".work/extracted/global-metadata.dat",
+      "container": "com.MA.LAC.apk",
+      "internal_path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "size": 6879032,
+      "sha256": "cf7f78de0cd84708f9035cd992239a438f92edcb4e92f5095bf7ddda7b6b5395",
+      "valid_elf": true,
+      "magic_hex": "af1bb1fa",
+      "standard_metadata_header": true,
+      "metadata_version_field": 39
+    }
+  },
+  "errors": [],
+  "il2cpp_dump_status": "ready",
+  "note": "Only standard, directly readable IL2CPP inputs are passed to Il2CppDumper. Protected/encrypted inputs are reported, not bypassed."
+}
