@@ -131,6 +131,16 @@ jobs:
               'note': 'Only standard, directly readable IL2CPP inputs are passed to Il2CppDumper. Protected/encrypted inputs are reported, not bypassed.'
           }
           (report_dir / 'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+          readme = ['# LAC package inspection', '', 'Generated: ' + report['generated_at'], 'Package: com.MA.LAC', 'XAPK SHA-256: ' + report['xapk_sha256'], 'Embedded APK/OBB containers: ' + str(containers), '', '## Selected Unity files']
+          for name, item in selected.items():
+              readme += ['', '### ' + name, 'Container: ' + item['container'], 'Path: ' + item['internal_path'], 'Size: ' + str(item['size']), 'SHA-256: ' + item['sha256']]
+              if 'architecture' in item:
+                  readme.append('Architecture: ' + item['architecture'])
+              if 'standard_metadata_header' in item:
+                  readme.append('Standard metadata header: ' + str(item['standard_metadata_header']))
+          if not selected:
+              readme.append('No IL2CPP files were found in APK/OBB containers.')
+          (report_dir / 'README.md').write_text('\\n'.join(readme) + '\\n', encoding='utf-8')
           with open('.work/extraction.env', 'w', encoding='utf-8') as env:
               env.write('CAN_DUMP=' + ('true' if can_dump else 'false') + '\n')
           print(json.dumps(report, indent=2))
@@ -145,7 +155,15 @@ jobs:
           git clone --depth 1 https://github.com/Perfare/Il2CppDumper.git .work/Il2CppDumper
           dotnet build .work/Il2CppDumper/Il2CppDumper/Il2CppDumper.csproj \
             --configuration Release --framework net8.0
-          find .work/Il2CppDumper/Il2CppDumper/bin/Release -name Il2CppDumper.dll -print -quit
+          OUT_DIR=.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0
+          test -f \"$OUT_DIR/Il2CppDumper.dll\"
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0/config.json')
+          config = json.loads(p.read_text(encoding='utf-8'))
+          config['RequireAnyKey'] = False
+          p.write_text(json.dumps(config, indent=2), encoding='utf-8')
+          PY
 
       - name: Run standard IL2CPP analysis
         if: env.CAN_DUMP == 'true'
