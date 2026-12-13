@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:50:38.771143+00:00",
+  "generated_at": "2026-12-13T17:05:02.923016+00:00",
   "package": "com.MA.LAC",
   "source": "APKPure latest XAPK URL",
   "xapk_size": 502172574,
@@ -29,6 +29,9 @@
     }
   },
   "errors": [],
-  "il2cpp_dump_status": "ready",
-  "note": "Only standard, directly readable IL2CPP inputs are passed to Il2CppDumper. Protected/encrypted inputs are reported, not bypassed."
+  "il2cpp_dump_status": "success",
+  "note": "Only standard, directly readable IL2CPP inputs are passed to Il2CppDumper. Protected/encrypted inputs are reported, not bypassed.",
+  "dumper": "AndnixSH/Il2CppDumper CLI (Metadata v39-capable)",
+  "metadata_version": 39,
+  "dump_cs_generated": true
 }

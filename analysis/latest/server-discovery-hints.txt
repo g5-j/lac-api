@@ -1,6 +1,1006 @@
 # IL2CPP analysis
 
-Generated from directly readable IL2CPP binary and metadata.
+Generated from the extracted arm64 IL2CPP binary and Metadata v39.
 
 ## Server / multiplayer / networking keyword matches
 
+.work/dumper-output/dump.cs:27:// Image 26: UnityEngine.UnityWebRequestModule.dll - 7980
+.work/dumper-output/dump.cs:48:// Image 47: UnityEngine.UnityWebRequestWWWModule.dll - 8414
+.work/dumper-output/dump.cs:53:// Image 52: UnityEngine.UnityWebRequestAudioModule.dll - 8449
+.work/dumper-output/dump.cs:54:// Image 53: UnityEngine.UnityWebRequestTextureModule.dll - 8453
+.work/dumper-output/dump.cs:65:// Image 64: UnityEngine.MultiplayerModule.dll - 8514
+.work/dumper-output/dump.cs:5541:	|-Action<object, CustomNetworkManager.CustomCharacterMessage>..ctor
+.work/dumper-output/dump.cs:5550:	|-Action<object, NetworkManagerCharacterSelection.CreateCharacterMessage>..ctor
+.work/dumper-output/dump.cs:5553:	|-Action<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage>..ctor
+.work/dumper-output/dump.cs:5963:	|-Action<object, CustomNetworkManager.CustomCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:5972:	|-Action<object, NetworkManagerCharacterSelection.CreateCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:5975:	|-Action<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:6130:	|-Action<object, CustomNetworkManager.CustomCharacterMessage, int>..ctor
+.work/dumper-output/dump.cs:6139:	|-Action<object, NetworkManagerCharacterSelection.CreateCharacterMessage, int>..ctor
+.work/dumper-output/dump.cs:6142:	|-Action<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage, int>..ctor
+.work/dumper-output/dump.cs:6258:	|-Action<object, CustomNetworkManager.CustomCharacterMessage, int>.Invoke
+.work/dumper-output/dump.cs:6267:	|-Action<object, NetworkManagerCharacterSelection.CreateCharacterMessage, int>.Invoke
+.work/dumper-output/dump.cs:6270:	|-Action<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage, int>.Invoke
+.work/dumper-output/dump.cs:7185:	|-Func<object, CustomNetworkManager.CustomCharacterMessage>..ctor
+.work/dumper-output/dump.cs:7197:	|-Func<object, NetworkManagerCharacterSelection.CreateCharacterMessage>..ctor
+.work/dumper-output/dump.cs:7200:	|-Func<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage>..ctor
+.work/dumper-output/dump.cs:7709:	|-Func<object, CustomNetworkManager.CustomCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:7721:	|-Func<object, NetworkManagerCharacterSelection.CreateCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:7724:	|-Func<object, NetworkManagerCharacterSelection.ReplaceCharacterMessage>.Invoke
+.work/dumper-output/dump.cs:35416:	|-Array.InternalEnumerator<Socket.WSABUF>..ctor
+.work/dumper-output/dump.cs:37401:	|-Array.InternalEnumerator<Socket.WSABUF>.Dispose
+.work/dumper-output/dump.cs:39386:	|-Array.InternalEnumerator<Socket.WSABUF>.MoveNext
+.work/dumper-output/dump.cs:41371:	|-Array.InternalEnumerator<Socket.WSABUF>.get_Current
+.work/dumper-output/dump.cs:43356:	|-Array.InternalEnumerator<Socket.WSABUF>.System.Collections.IEnumerator.Reset
+.work/dumper-output/dump.cs:45341:	|-Array.InternalEnumerator<Socket.WSABUF>.System.Collections.IEnumerator.get_Current
+.work/dumper-output/dump.cs:47339:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>.Dispose
+.work/dumper-output/dump.cs:49324:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>.MoveNext
+.work/dumper-output/dump.cs:51309:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>.get_Current
+.work/dumper-output/dump.cs:53294:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>.System.Collections.IEnumerator.get_Current
+.work/dumper-output/dump.cs:55279:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>.System.Collections.IEnumerator.Reset
+.work/dumper-output/dump.cs:57264:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>..ctor
+.work/dumper-output/dump.cs:59249:	|-Array.EmptyInternalEnumerator<Socket.WSABUF>..cctor
+.work/dumper-output/dump.cs:63889:	|-Array.InternalArray__IEnumerable_GetEnumerator<Socket.WSABUF>
+.work/dumper-output/dump.cs:65877:	|-Array.InternalArray__ICollection_Add<Socket.WSABUF>
+.work/dumper-output/dump.cs:67862:	|-Array.InternalArray__ICollection_Remove<Socket.WSABUF>
+.work/dumper-output/dump.cs:69847:	|-Array.InternalArray__ICollection_Contains<Socket.WSABUF>
+.work/dumper-output/dump.cs:71832:	|-Array.InternalArray__ICollection_CopyTo<Socket.WSABUF>
+.work/dumper-output/dump.cs:73817:	|-Array.InternalArray__IReadOnlyList_get_Item<Socket.WSABUF>
+.work/dumper-output/dump.cs:75805:	|-Array.InternalArray__Insert<Socket.WSABUF>
+.work/dumper-output/dump.cs:77793:	|-Array.InternalArray__IndexOf<Socket.WSABUF>
+.work/dumper-output/dump.cs:79778:	|-Array.InternalArray__get_Item<Socket.WSABUF>
+.work/dumper-output/dump.cs:81763:	|-Array.InternalArray__set_Item<Socket.WSABUF>
+.work/dumper-output/dump.cs:101495:	public bool IsConnected { get; }
+.work/dumper-output/dump.cs:101524:	public bool get_IsConnected() { }
+.work/dumper-output/dump.cs:101974:	public static object Connect(Type classToProxy, string url) { }
+.work/dumper-output/dump.cs:101978:	public static object Connect(Type classToProxy, string url, object data) { }
+.work/dumper-output/dump.cs:102436:	public abstract void DisconnectedObject(object obj);
+.work/dumper-output/dump.cs:102461:	internal static void NotifyDisconnectedObject(object obj) { }
+.work/dumper-output/dump.cs:102960:	internal IMessageSink CreateServerObjectSinkChain(MarshalByRefObject obj, bool forceInternalExecute) { }
+.work/dumper-output/dump.cs:111354:	|-AsyncTaskMethodBuilder.Start<NetworkDiscoveryBase.<ServerListenAsync>d__22<DiscoveryRequest, DiscoveryResponse>>
+.work/dumper-output/dump.cs:111357:	|-AsyncTaskMethodBuilder.Start<NetworkDiscoveryBase.<ServerListenAsync>d__22<ServerRequest, ServerResponse>>
+.work/dumper-output/dump.cs:111422:	|-AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<TaskAwaiter, NetworkDiscoveryBase.<ServerListenAsync>d__22<DiscoveryRequest, DiscoveryResponse>>
+.work/dumper-output/dump.cs:111425:	|-AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<TaskAwaiter, NetworkDiscoveryBase.<ServerListenAsync>d__22<ServerRequest, ServerResponse>>
+.work/dumper-output/dump.cs:111619:	|-AsyncTaskMethodBuilder<VoidTaskResult>.AwaitUnsafeOnCompleted<TaskAwaiter, NetworkDiscoveryBase.<ServerListenAsync>d__22<DiscoveryRequest, DiscoveryResponse>>
+.work/dumper-output/dump.cs:111622:	|-AsyncTaskMethodBuilder<VoidTaskResult>.AwaitUnsafeOnCompleted<TaskAwaiter, NetworkDiscoveryBase.<ServerListenAsync>d__22<ServerRequest, ServerResponse>>
+.work/dumper-output/dump.cs:122611:	private static string[] GetCombinedPatterns(string[] patterns1, string[] patterns2, string connectString) { }
+.work/dumper-output/dump.cs:123435:	public const UnicodeCategory ConnectorPunctuation = 18;
+.work/dumper-output/dump.cs:246013:	internal static Func<bool> IsEditorRemoteConnected; // 0x0
+.work/dumper-output/dump.cs:286240:	private static void DisconnectSubTree(RenderData renderData) { }
+.work/dumper-output/dump.cs:286243:	private static void DisconnectRenderTreeFromParent(RenderTree parentTree, RenderTree nestedTree) { }
+.work/dumper-output/dump.cs:296852:	private UnityWebRequest <request>5__2; // 0x28
+.work/dumper-output/dump.cs:297646:	protected static void InvokeUserCode_CmdShowPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297652:	protected static void InvokeUserCode_RpcShowPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297658:	protected static void InvokeUserCode_CmdTalkPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297664:	protected static void InvokeUserCode_RpcTalkPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297670:	protected static void InvokeUserCode_CmdTakingPicPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297676:	protected static void InvokeUserCode_RpcTakingPicPhone__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297682:	protected static void InvokeUserCode_CmdPhoneColor__Color__Color(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297688:	protected static void InvokeUserCode_RpcPhoneColor__Color__Color(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297694:	protected static void InvokeUserCode_CmdCheckWallpaper__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297700:	protected static void InvokeUserCode_RpcCheckWallpaper__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:297754:	private UnityWebRequest <www>5__3; // 0x30
+.work/dumper-output/dump.cs:298931:	private NetworkConnectionToClient <joiner>5__2; // 0x28
+.work/dumper-output/dump.cs:299525:	public void TargetSetCuffs(NetworkConnection _target, bool _cuffed) { }
+.work/dumper-output/dump.cs:299714:	private void TargetInventoryChange(NetworkConnection target, string _data) { }
+.work/dumper-output/dump.cs:299724:	private void TargetLookInventory(NetworkConnection target, uint _playerNetId, string _playerName, string _inventory) { }
+.work/dumper-output/dump.cs:299991:	private void TargetSyncData(NetworkConnection _target, string _data) { }
+.work/dumper-output/dump.cs:299998:	private void TargetUpdateVehicle(NetworkConnection _target, string _ownerName, string _customData, uint _id, string _seats) { }
+.work/dumper-output/dump.cs:300044:	private void TargetEditorMapKey(NetworkConnection target, string _serverPublicKey) { }
+.work/dumper-output/dump.cs:300055:	private void TargetGetEditorData(NetworkConnection target, byte[] _data, int _size) { }
+.work/dumper-output/dump.cs:300081:	private void TargetRPStatus(NetworkConnection target, string _status) { }
+.work/dumper-output/dump.cs:300093:	private void TargetRPResult(NetworkConnection target, string _result, string _data) { }
+.work/dumper-output/dump.cs:300109:	private void TargetRPInspect(NetworkConnection target, string _json) { }
+.work/dumper-output/dump.cs:300121:	private void TargetRPRetrivePlayers(NetworkConnection target, string _page, bool _done) { }
+.work/dumper-output/dump.cs:300173:	protected static void InvokeUserCode_CmdNoClipOff(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300176:	protected void UserCode_TargetSetCuffs__NetworkConnection__Boolean(NetworkConnection _target, bool _cuffed) { }
+.work/dumper-output/dump.cs:300179:	protected static void InvokeUserCode_TargetSetCuffs__NetworkConnection__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300185:	protected static void InvokeUserCode_CmdEmote__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300191:	protected static void InvokeUserCode_RpcEmote__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300197:	protected static void InvokeUserCode_CmdUpdateStatus__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300203:	protected static void InvokeUserCode_RpcUpdateStatus__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300209:	protected static void InvokeUserCode_CmdUpdateInventory__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300212:	protected void UserCode_TargetInventoryChange__NetworkConnection__String(NetworkConnection target, string _data) { }
+.work/dumper-output/dump.cs:300215:	protected static void InvokeUserCode_TargetInventoryChange__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300218:	protected void UserCode_TargetLookInventory__NetworkConnection__UInt32__String__String(NetworkConnection target, uint _playerNetId, string _playerName, string _inventory) { }
+.work/dumper-output/dump.cs:300221:	protected static void InvokeUserCode_TargetLookInventory__NetworkConnection__UInt32__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300227:	protected static void InvokeUserCode_CmdUpdateRole__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300233:	protected static void InvokeUserCode_RpcUpdateRole__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300239:	protected static void InvokeUserCode_CmdUpdateID__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300245:	protected static void InvokeUserCode_RpcUpdateID__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300251:	protected static void InvokeUserCode_CmdUpdateSkin__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300257:	protected static void InvokeUserCode_RpcUpdateSkin__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300263:	protected static void InvokeUserCode_CmdUpdateMask__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300269:	protected static void InvokeUserCode_RpcUpdateMask__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300275:	protected static void InvokeUserCode_CmdRun__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300281:	protected static void InvokeUserCode_RpcRun__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300287:	protected static void InvokeUserCode_CmdCrouch__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300293:	protected static void InvokeUserCode_RpcCrouch__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300299:	protected static void InvokeUserCode_CmdVehicleAim__Vector3__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300305:	protected static void InvokeUserCode_RpcVehicleAim__Vector3__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300311:	protected static void InvokeUserCode_CmdMelee__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300317:	protected static void InvokeUserCode_RpcMelee__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300323:	protected static void InvokeUserCode_CmdMeleeHit__UInt32__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300329:	protected static void InvokeUserCode_CmdMeleeNpc__UInt32__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300335:	protected static void InvokeUserCode_RpcMeleeReact__String__UInt32__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300341:	protected static void InvokeUserCode_CmdJump__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300347:	protected static void InvokeUserCode_RpcJump__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300353:	protected static void InvokeUserCode_CmdIsDrunk__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300359:	protected static void InvokeUserCode_RpcIsDrunk__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300365:	protected static void InvokeUserCode_CmdLoseControl__Boolean__Boolean__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300371:	protected static void InvokeUserCode_RpcLoseControl__Boolean__Boolean__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300377:	protected static void InvokeUserCode_CmdSyncRagdoll__RagdollSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300383:	protected static void InvokeUserCode_RpcSyncRagdoll__RagdollSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300389:	protected static void InvokeUserCode_CmdStandUp(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300395:	protected static void InvokeUserCode_RpcStandUp(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300401:	protected static void InvokeUserCode_CmdReloading(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300407:	protected static void InvokeUserCode_RpcReloading(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300413:	protected static void InvokeUserCode_CmdSwitchWeapon__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300419:	protected static void InvokeUserCode_RpcSwitchWeapon__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300425:	protected static void InvokeUserCode_CmdShootPos__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300431:	protected static void InvokeUserCode_RpcShootPos__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300437:	protected static void InvokeUserCode_CmdAskExplosion__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300443:	protected static void InvokeUserCode_CmdRespawn__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300449:	protected static void InvokeUserCode_RpcRespawn__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300455:	protected static void InvokeUserCode_CmdTakeNpcDamage__Int32__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300461:	protected static void InvokeUserCode_CmdAskServerInfo(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300467:	protected static void InvokeUserCode_RpcGetServerInfo__Single__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300473:	protected static void InvokeUserCode_CmdTeam__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300479:	protected static void InvokeUserCode_RpcTeam__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300485:	protected static void InvokeUserCode_CmdAddScore__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300491:	protected static void InvokeUserCode_CmdSyncServerOptions__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300497:	protected static void InvokeUserCode_CmdUpdateKill__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300503:	protected static void InvokeUserCode_RpcUpdateKill__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300509:	protected static void InvokeUserCode_RpcSyncData__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300512:	protected void UserCode_TargetSyncData__NetworkConnection__String(NetworkConnection _target, string _data) { }
+.work/dumper-output/dump.cs:300515:	protected static void InvokeUserCode_TargetSyncData__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300518:	protected void UserCode_TargetUpdateVehicle__NetworkConnection__String__String__UInt32__String(NetworkConnection _target, string _ownerName, string _customData, uint _id, string _seats) { }
+.work/dumper-output/dump.cs:300521:	protected static void InvokeUserCode_TargetUpdateVehicle__NetworkConnection__String__String__UInt32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300527:	protected static void InvokeUserCode_CmdJumpOffVehicle__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300533:	protected static void InvokeUserCode_RpcJumpOffVehicle__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300539:	protected static void InvokeUserCode_CmdGetEditorData__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300542:	protected void UserCode_TargetEditorMapKey__NetworkConnection__String(NetworkConnection target, string _serverPublicKey) { }
+.work/dumper-output/dump.cs:300545:	protected static void InvokeUserCode_TargetEditorMapKey__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300548:	protected void UserCode_TargetGetEditorData__NetworkConnection__Byte[]__Int32(NetworkConnection target, byte[] _data, int _size) { }
+.work/dumper-output/dump.cs:300551:	protected static void InvokeUserCode_TargetGetEditorData__NetworkConnection__Byte[]__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300557:	protected static void InvokeUserCode_CmdSyncEditorObj__String__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300563:	protected static void InvokeUserCode_CmdCallWinner(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300569:	protected static void InvokeUserCode_RpcCreateVote__String__String__String__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300575:	protected static void InvokeUserCode_CmdRPHello(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300578:	protected void UserCode_TargetRPStatus__NetworkConnection__String(NetworkConnection target, string _status) { }
+.work/dumper-output/dump.cs:300581:	protected static void InvokeUserCode_TargetRPStatus__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300587:	protected static void InvokeUserCode_CmdRPRegister__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300593:	protected static void InvokeUserCode_CmdRPLogin__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300596:	protected void UserCode_TargetRPResult__NetworkConnection__String__String(NetworkConnection target, string _result, string _data) { }
+.work/dumper-output/dump.cs:300599:	protected static void InvokeUserCode_TargetRPResult__NetworkConnection__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300605:	protected static void InvokeUserCode_CmdRPApprovePlayer__String__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300611:	protected static void InvokeUserCode_CmdRPDeletePlayer__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300617:	protected static void InvokeUserCode_CmdRPInspectPlayer__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300620:	protected void UserCode_TargetRPInspect__NetworkConnection__String(NetworkConnection target, string _json) { }
+.work/dumper-output/dump.cs:300623:	protected static void InvokeUserCode_TargetRPInspect__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300629:	protected static void InvokeUserCode_CmdRPRetrivePlayers(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300632:	protected void UserCode_TargetRPRetrivePlayers__NetworkConnection__String__Boolean(NetworkConnection target, string _page, bool _done) { }
+.work/dumper-output/dump.cs:300635:	protected static void InvokeUserCode_TargetRPRetrivePlayers__NetworkConnection__String__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300641:	protected static void InvokeUserCode_CmdSetGlobalVariable__String__String__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300647:	protected static void InvokeUserCode_CmdKickMe__String__Byte__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:300653:	protected static void InvokeUserCode_RpcKickReason__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301458:	protected static void InvokeUserCode_CmdForceEnterVehicle__UInt32__Int32__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301464:	protected static void InvokeUserCode_RpcForceExit(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301470:	protected static void InvokeUserCode_RpcForceEnterVehicle__UInt32__Int32__UInt32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301476:	protected static void InvokeUserCode_CmdCommandCar__UInt32__Int32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301482:	protected static void InvokeUserCode_RpcCommandCar__UInt32__Int32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301488:	protected static void InvokeUserCode_CmdSyncCar__CarSyncData__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301494:	protected static void InvokeUserCode_CmdSyncMotor__MotorSyncData__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301500:	protected static void InvokeUserCode_CmdSyncHeli__HeliSyncData__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301506:	protected static void InvokeUserCode_CmdVehicleExitPose__UInt32__Vector3__Vector3(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301512:	protected static void InvokeUserCode_CmdSyncVehInfo__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301518:	protected static void InvokeUserCode_CmdCheckLights__Boolean__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301524:	protected static void InvokeUserCode_RpcCheckLights__Boolean__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301530:	protected static void InvokeUserCode_CmdHeadlightDir__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301536:	protected static void InvokeUserCode_RpcHeadlightDir__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301542:	protected static void InvokeUserCode_CmdCheckLock__Boolean__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301548:	protected static void InvokeUserCode_RpcCheckLock__Boolean__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301554:	protected static void InvokeUserCode_CmdSeatBelt__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301560:	protected static void InvokeUserCode_RpcSeatBelt__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301566:	protected static void InvokeUserCode_CmdWearHelmet__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301572:	protected static void InvokeUserCode_RpcWearHelmet__Boolean__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301578:	protected static void InvokeUserCode_CmdCarFlame(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301584:	protected static void InvokeUserCode_RpcCarFlame(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301590:	protected static void InvokeUserCode_CmdCheckHorn__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301596:	protected static void InvokeUserCode_RpcCheckHorn__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301602:	protected static void InvokeUserCode_CmdCheckSiren__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301608:	protected static void InvokeUserCode_RpcCheckSiren__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301614:	protected static void InvokeUserCode_RpcCreateSiren__UInt32__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301620:	protected static void InvokeUserCode_RpcCreateFreeCandy__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301626:	protected static void InvokeUserCode_RpcCreateTaxiSign__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301632:	protected static void InvokeUserCode_CmdSetColor__Color__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301638:	protected static void InvokeUserCode_RpcSetColor__Color__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301644:	protected static void InvokeUserCode_CmdOpenDoor__String__Boolean__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301650:	protected static void InvokeUserCode_CmdDetachBodyPart__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301656:	protected static void InvokeUserCode_CmdRepairVehicle__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301662:	protected static void InvokeUserCode_CmdDamagePoint__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301668:	protected static void InvokeUserCode_RpcEmptyVehicle__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301674:	protected static void InvokeUserCode_CmdGhostVehicles__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301911:	protected static void InvokeUserCode_CmdUpdateHealth__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301917:	protected static void InvokeUserCode_RpcUpdateHealth__Int32__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301923:	protected static void InvokeUserCode_CmdTakeDamage__Int32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:301929:	protected static void InvokeUserCode_RpcTakeDamage__Int32__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:302503:private sealed class PlayerKillFeed.<ServerListLoop>d__172 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3361
+.work/dumper-output/dump.cs:302512:	private UnityWebRequest <request>5__5; // 0x40
+.work/dumper-output/dump.cs:302657:	private const string SERVER_LIST_LINK = "https://lacrimesonline.com/laservers/ServerData.php";
+.work/dumper-output/dump.cs:302658:	private const float SERVER_LIST_INTERVAL = 3;
+.work/dumper-output/dump.cs:302659:	private const int SERVER_LIST_TIMEOUT = 4;
+.work/dumper-output/dump.cs:302660:	private const float SERVER_LIST_EXPIRE = 9;
+.work/dumper-output/dump.cs:302661:	private const float SERVER_LIST_MAX_RETRY = 30;
+.work/dumper-output/dump.cs:302662:	private const float SERVER_LIST_WATCHDOG = 30;
+.work/dumper-output/dump.cs:302663:	private string serverListPublicIp; // 0x1A0
+.work/dumper-output/dump.cs:302664:	private string serverListPassword; // 0x1A8
+.work/dumper-output/dump.cs:302665:	private bool serverListOn; // 0x1B0
+.work/dumper-output/dump.cs:302666:	private float serverListHeartbeat; // 0x1B4
+.work/dumper-output/dump.cs:302667:	private float serverListLastUpdate; // 0x1B8
+.work/dumper-output/dump.cs:302668:	private Coroutine serverListLoop; // 0x1C0
+.work/dumper-output/dump.cs:302875:	private void TargetNoClip(NetworkConnection target, bool _on, float _speed, float _fast) { }
+.work/dumper-output/dump.cs:302916:	private void TargetGetChat(NetworkConnection target, string _chat) { }
+.work/dumper-output/dump.cs:302981:	private void StartServerListLoop() { }
+.work/dumper-output/dump.cs:302984:	private void ServerListWatchdog() { }
+.work/dumper-output/dump.cs:302986:	[IteratorStateMachine(typeof(PlayerKillFeed.<ServerListLoop>d__172))]
+.work/dumper-output/dump.cs:302988:	private IEnumerator ServerListLoop() { }
+.work/dumper-output/dump.cs:302991:	private bool ServerListReply(string _reply, string _error) { }
+.work/dumper-output/dump.cs:303059:	protected static void InvokeUserCode_CmdSendChat__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303065:	protected static void InvokeUserCode_CmdSendWebChat__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303068:	protected void UserCode_TargetNoClip__NetworkConnection__Boolean__Single__Single(NetworkConnection target, bool _on, float _speed, float _fast) { }
+.work/dumper-output/dump.cs:303071:	protected static void InvokeUserCode_TargetNoClip__NetworkConnection__Boolean__Single__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303077:	protected static void InvokeUserCode_RpcGetChat__String__Int32__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303080:	protected void UserCode_TargetGetChat__NetworkConnection__String(NetworkConnection target, string _chat) { }
+.work/dumper-output/dump.cs:303083:	protected static void InvokeUserCode_TargetGetChat__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303089:	protected static void InvokeUserCode_CmdBroadCastKill__String__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303095:	protected static void InvokeUserCode_RpcBroadCastKill__String__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303101:	protected static void InvokeUserCode_CmdGetHeistBag__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303107:	protected static void InvokeUserCode_RpcGetHeistBag__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303379:	private void TargetGetTransform(NetworkConnection target, PlayerSyncData _data) { }
+.work/dumper-output/dump.cs:303395:	protected static void InvokeUserCode_CmdSyncTransform__PlayerSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303398:	protected void UserCode_TargetGetTransform__NetworkConnection__PlayerSyncData(NetworkConnection target, PlayerSyncData _data) { }
+.work/dumper-output/dump.cs:303401:	protected static void InvokeUserCode_TargetGetTransform__NetworkConnection__PlayerSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:303407:	protected static void InvokeUserCode_RpcTeleportPlayer__Vector3(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:305480:	private UnityWebRequest <wwwInfo>5__2; // 0x28
+.work/dumper-output/dump.cs:305481:	private UnityWebRequest <wwwTexture>5__3; // 0x30
+.work/dumper-output/dump.cs:305543:private sealed class ServerListAccess.<GetPublicIP>d__20 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3419
+.work/dumper-output/dump.cs:305548:	public ServerListAccess <>4__this; // 0x20
+.work/dumper-output/dump.cs:305583:private sealed class ServerListAccess.<GetServers>d__23 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3420
+.work/dumper-output/dump.cs:305588:	public ServerListAccess <>4__this; // 0x20
+.work/dumper-output/dump.cs:305623:private sealed class ServerListAccess.<SetServers>d__25 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3421
+.work/dumper-output/dump.cs:305629:	public ServerListAccess <>4__this; // 0x28
+.work/dumper-output/dump.cs:305667:public class ServerListAccess : MonoBehaviour // TypeDefIndex: 3422
+.work/dumper-output/dump.cs:305675:	public string createServerURL; // 0x48
+.work/dumper-output/dump.cs:305689:	private CustomNetworkManager _networkManager; // 0xB0
+.work/dumper-output/dump.cs:305696:	[IteratorStateMachine(typeof(ServerListAccess.<GetPublicIP>d__20))]
+.work/dumper-output/dump.cs:305704:	public void GetServerList() { }
+.work/dumper-output/dump.cs:305706:	[IteratorStateMachine(typeof(ServerListAccess.<GetServers>d__23))]
+.work/dumper-output/dump.cs:305711:	public void ConnectRandomIP() { }
+.work/dumper-output/dump.cs:305713:	[IteratorStateMachine(typeof(ServerListAccess.<SetServers>d__25))]
+.work/dumper-output/dump.cs:305723:private sealed class ServerListObject.<GetImage>d__13 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3423
+.work/dumper-output/dump.cs:305730:	public ServerListObject <>4__this; // 0x30
+.work/dumper-output/dump.cs:305731:	private UnityWebRequest <www>5__2; // 0x38
+.work/dumper-output/dump.cs:305764:public class ServerListObject : MonoBehaviour // TypeDefIndex: 3424
+.work/dumper-output/dump.cs:305776:	private CustomNetworkManager _networkManager; // 0x68
+.work/dumper-output/dump.cs:305789:	[IteratorStateMachine(typeof(ServerListObject.<GetImage>d__13))]
+.work/dumper-output/dump.cs:305809:	private UnityWebRequest <myExtIPWWW>5__2; // 0x28
+.work/dumper-output/dump.cs:305851:	private UnityWebRequest <updateReq>5__4; // 0x30
+.work/dumper-output/dump.cs:305852:	private UnityWebRequest <www>5__5; // 0x38
+.work/dumper-output/dump.cs:306601:	protected static void InvokeUserCode_RpcSetReady__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:306607:	protected static void InvokeUserCode_RpcUpdateWinners__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:306717:	private UnityWebRequest <www>5__2; // 0x28
+.work/dumper-output/dump.cs:306799:	private UnityWebRequest <www>5__2; // 0x30
+.work/dumper-output/dump.cs:307509:	private UnityWebRequest <www>5__2; // 0x38
+.work/dumper-output/dump.cs:308212:	private UnityWebRequest <mapUrl>5__3; // 0x30
+.work/dumper-output/dump.cs:308254:	private UnityWebRequest <textureLink>5__2; // 0x38
+.work/dumper-output/dump.cs:308304:	private UnityWebRequest <textureLink>5__11; // 0x70
+.work/dumper-output/dump.cs:308429:	private UnityWebRequest <webReq>5__2; // 0x38
+.work/dumper-output/dump.cs:309068:	protected static void InvokeUserCode_RpcUpdateMatch__String__Single__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309074:	protected static void InvokeUserCode_RpcMatchTitle__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309080:	protected static void InvokeUserCode_RpcTeamMatch__Boolean__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309086:	protected static void InvokeUserCode_RpcRemoveTriggerBox__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309092:	protected static void InvokeUserCode_RpcSyncObj__String__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309269:	protected static void InvokeUserCode_RpcUpdateVariables__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309275:	protected static void InvokeUserCode_RpcSetVariable__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309346:	protected static void InvokeUserCode_RpcSyncBall__BallSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309420:	protected static void InvokeUserCode_RpcChangeTeam__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309426:	protected static void InvokeUserCode_RpcAddScore__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:309432:	protected static void InvokeUserCode_RpcUpdateScore__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:310308:	public CustomNetworkManager _networkManager; // 0x70
+.work/dumper-output/dump.cs:310399:	private UnityWebRequest <netReq>5__2; // 0x30
+.work/dumper-output/dump.cs:310456:	public GameObject disconnect; // 0x98
+.work/dumper-output/dump.cs:310516:	public CustomNetworkManager _networkManager; // 0x260
+.work/dumper-output/dump.cs:311340:	private UnityWebRequest <www>5__2; // 0x40
+.work/dumper-output/dump.cs:311387:	private UnityWebRequest <www>5__2; // 0x48
+.work/dumper-output/dump.cs:311434:	private UnityWebRequest <www>5__2; // 0x40
+.work/dumper-output/dump.cs:311482:	private UnityWebRequest <www>5__2; // 0x28
+.work/dumper-output/dump.cs:311532:	private UnityWebRequest <www>5__2; // 0x40
+.work/dumper-output/dump.cs:311580:	private UnityWebRequest <www>5__3; // 0x50
+.work/dumper-output/dump.cs:311627:	private UnityWebRequest <www>5__2; // 0x40
+.work/dumper-output/dump.cs:311673:	private UnityWebRequest <www>5__2; // 0x40
+.work/dumper-output/dump.cs:311717:	private UnityWebRequest <downloadMap>5__2; // 0x30
+.work/dumper-output/dump.cs:311720:	private UnityWebRequest <www>5__5; // 0x48
+.work/dumper-output/dump.cs:311903:	private void JoinServer(string _ip, ushort _port) { }
+.work/dumper-output/dump.cs:311958:private sealed class MenuControl.<CheckConnectionToMasterServer>d__54 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3562
+.work/dumper-output/dump.cs:312047:	public GameObject disconnect; // 0x50
+.work/dumper-output/dump.cs:312087:	public CustomNetworkManager _networkManager; // 0x148
+.work/dumper-output/dump.cs:312134:	[IteratorStateMachine(typeof(MenuControl.<CheckConnectionToMasterServer>d__54))]
+.work/dumper-output/dump.cs:312136:	private IEnumerator CheckConnectionToMasterServer() { }
+.work/dumper-output/dump.cs:312321:	public RtlText connect; // 0x70
+.work/dumper-output/dump.cs:313604:	protected static void InvokeUserCode_RpcSyncMovement__Vector3__UInt16(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313610:	protected static void InvokeUserCode_RpcMeleeReact__String__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313616:	protected static void InvokeUserCode_RpcShootPos__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313622:	protected static void InvokeUserCode_RpcTakeDamage__Int32__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313835:	protected static void InvokeUserCode_RpcAttack__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313841:	protected static void InvokeUserCode_RpcSyncMovement__Vector3__UInt16__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313847:	protected static void InvokeUserCode_RpcTakeDamage__Int32__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313991:	protected static void InvokeUserCode_RpcSyncWave__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:313997:	protected static void InvokeUserCode_RpcSpawnPlayers(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:314003:	protected static void InvokeUserCode_RpcKillAllZombies(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:314098:	protected override void ProcessClientRequest(DiscoveryRequest request, IPEndPoint endpoint) { }
+.work/dumper-output/dump.cs:314101:	protected override DiscoveryResponse ProcessRequest(DiscoveryRequest request, IPEndPoint endpoint) { }
+.work/dumper-output/dump.cs:314107:	protected override void ProcessResponse(DiscoveryResponse response, IPEndPoint endpoint) { }
+.work/dumper-output/dump.cs:314114:public struct CustomNetworkManager.CustomCharacterMessage : NetworkMessage // TypeDefIndex: 3608
+.work/dumper-output/dump.cs:314121:public class CustomNetworkManager : NetworkManager // TypeDefIndex: 3609
+.work/dumper-output/dump.cs:314135:	public override void OnClientConnect() { }
+.work/dumper-output/dump.cs:314138:	private void OnCreateCharacter(NetworkConnectionToClient conn, CustomNetworkManager.CustomCharacterMessage message) { }
+.work/dumper-output/dump.cs:314147:	public override void OnServerDisconnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:314150:	public override void OnServerConnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:314153:	public override void OnClientDisconnect() { }
+.work/dumper-output/dump.cs:314156:	public override void OnServerError(NetworkConnectionToClient conn, TransportError transportError, string message) { }
+.work/dumper-output/dump.cs:314162:	public override void OnServerTransportException(NetworkConnectionToClient conn, Exception exception) { }
+.work/dumper-output/dump.cs:314214:	public CustomNetworkManager _networkManager; // 0x20
+.work/dumper-output/dump.cs:314359:	public static bool ShouldSend(NetworkConnectionToClient _conn, Vector3 _pos, int _count) { }
+.work/dumper-output/dump.cs:315179:	public CustomNetworkManager _networkManager; // 0x1E8
+.work/dumper-output/dump.cs:315241:	public void ServerSyncDayCycleTo(NetworkConnection _to) { }
+.work/dumper-output/dump.cs:315245:	private void TargetSyncDayCycle(NetworkConnection _target, float _dayTime, int _rainingDuration, float _speed) { }
+.work/dumper-output/dump.cs:315374:	public void TargetServerOptions(NetworkConnection _target, string _data) { }
+.work/dumper-output/dump.cs:315401:	protected void UserCode_TargetSyncDayCycle__NetworkConnection__Single__Int32__Single(NetworkConnection _target, float _dayTime, int _rainingDuration, float _speed) { }
+.work/dumper-output/dump.cs:315404:	protected static void InvokeUserCode_TargetSyncDayCycle__NetworkConnection__Single__Int32__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315410:	protected static void InvokeUserCode_RpcSyncDayCycle__Single__Int32__Single(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315416:	protected static void InvokeUserCode_RpcSyncTime__Int32__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315422:	protected static void InvokeUserCode_RpcAddScore__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315428:	protected static void InvokeUserCode_RpcStartRound(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315434:	protected static void InvokeUserCode_RpcStopRound(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315440:	protected static void InvokeUserCode_RpcSetPlayers__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315446:	protected static void InvokeUserCode_RpcAnswerVote__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315452:	protected static void InvokeUserCode_RpcExplosion__Int32__String__UInt32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315458:	protected static void InvokeUserCode_RpcGhostVehicles__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315464:	protected static void InvokeUserCode_RpcServerOptions__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315467:	protected void UserCode_TargetServerOptions__NetworkConnection__String(NetworkConnection _target, string _data) { }
+.work/dumper-output/dump.cs:315470:	protected static void InvokeUserCode_TargetServerOptions__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315749:	private UnityWebRequest <trackDLWeb>5__2; // 0x38
+.work/dumper-output/dump.cs:315750:	private UnityWebRequest <request>5__3; // 0x40
+.work/dumper-output/dump.cs:315908:	private UnityWebRequest <trackDLWeb>5__2; // 0x38
+.work/dumper-output/dump.cs:315909:	private UnityWebRequest <request>5__3; // 0x40
+.work/dumper-output/dump.cs:315973:	private void CmdSyncRadio(string _url, string _time, NetworkConnectionToClient sender) { }
+.work/dumper-output/dump.cs:315986:	protected void UserCode_CmdSyncRadio__String__String__NetworkConnectionToClient(string _url, string _time, NetworkConnectionToClient sender) { }
+.work/dumper-output/dump.cs:315989:	protected static void InvokeUserCode_CmdSyncRadio__String__String__NetworkConnectionToClient(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:315995:	protected static void InvokeUserCode_RpcSyncRadio__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:317700:	private void DisconnectPlayer() { }
+.work/dumper-output/dump.cs:318154:	private UnityWebRequest <request>5__3; // 0x48
+.work/dumper-output/dump.cs:318155:	private UnityWebRequestAsyncOperation <operation>5__4; // 0x50
+.work/dumper-output/dump.cs:318286:	private UnityWebRequest <request>5__2; // 0x30
+.work/dumper-output/dump.cs:318365:	private const string BASE_URL = "https://lacrimesonline.com/skins/characters/";
+.work/dumper-output/dump.cs:318692:private sealed class CheckNet.<checkInternetConnection>d__3 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 3734
+.work/dumper-output/dump.cs:318742:	[IteratorStateMachine(typeof(CheckNet.<checkInternetConnection>d__3))]
+.work/dumper-output/dump.cs:318744:	private IEnumerator checkInternetConnection(Action<bool> action) { }
+.work/dumper-output/dump.cs:318751:	private void <Awake>b__2_0(bool isConnected) { }
+.work/dumper-output/dump.cs:320015:	[Header("Multiplayer")]
+.work/dumper-output/dump.cs:320156:	private void TargetSyncCar(NetworkConnection target, CarSyncData _data) { }
+.work/dumper-output/dump.cs:320169:	protected void UserCode_TargetSyncCar__NetworkConnection__CarSyncData(NetworkConnection target, CarSyncData _data) { }
+.work/dumper-output/dump.cs:320172:	protected static void InvokeUserCode_TargetSyncCar__NetworkConnection__CarSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:320178:	protected static void InvokeUserCode_RpcOpenDoor__String__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:320668:	private void TargetSyncHelicopter(NetworkConnection target, HeliSyncData _data) { }
+.work/dumper-output/dump.cs:320677:	protected void UserCode_TargetSyncHelicopter__NetworkConnection__HeliSyncData(NetworkConnection target, HeliSyncData _data) { }
+.work/dumper-output/dump.cs:320680:	protected static void InvokeUserCode_TargetSyncHelicopter__NetworkConnection__HeliSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:320896:	private void TargetSyncMotor(NetworkConnection target, MotorSyncData _data) { }
+.work/dumper-output/dump.cs:320908:	protected void UserCode_TargetSyncMotor__NetworkConnection__MotorSyncData(NetworkConnection target, MotorSyncData _data) { }
+.work/dumper-output/dump.cs:320911:	protected static void InvokeUserCode_TargetSyncMotor__NetworkConnection__MotorSyncData(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321039:	protected static void InvokeUserCode_CmdSpawnVehicle__String__Boolean__Boolean(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321045:	protected static void InvokeUserCode_RpcVehicleInfo__UInt32__String__String__String__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321573:	protected static void InvokeUserCode_RpcSetDamage__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321797:	public void TargetLoadDamageRec(NetworkConnection _target, string _damageData) { }
+.work/dumper-output/dump.cs:321805:	public void TargetSyncInfo(NetworkConnection _target, string _vehInfo) { }
+.work/dumper-output/dump.cs:321847:	protected static void InvokeUserCode_RpcDamagePoint__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321850:	protected void UserCode_TargetLoadDamageRec__NetworkConnection__String(NetworkConnection _target, string _damageData) { }
+.work/dumper-output/dump.cs:321853:	protected static void InvokeUserCode_TargetLoadDamageRec__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321859:	protected static void InvokeUserCode_RpcSyncInfo__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321862:	protected void UserCode_TargetSyncInfo__NetworkConnection__String(NetworkConnection _target, string _vehInfo) { }
+.work/dumper-output/dump.cs:321865:	protected static void InvokeUserCode_TargetSyncInfo__NetworkConnection__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321871:	protected static void InvokeUserCode_RpcRepairVehicle(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321877:	protected static void InvokeUserCode_RpcDetachBodyPart__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:321883:	protected static void InvokeUserCode_RpcHitPlayer__String(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:322025:	private Rigidbody saved_connectedBody; // 0x98
+.work/dumper-output/dump.cs:322028:	private Vector3 saved_connectedAnchor; // 0xB8
+.work/dumper-output/dump.cs:322306:	private void TargetGetVoice(NetworkConnection _target, byte[] _samples, int _offset) { }
+.work/dumper-output/dump.cs:322324:	protected static void InvokeUserCode_CmdSendVoice__Byte[]__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:322327:	protected void UserCode_TargetGetVoice__NetworkConnection__Byte[]__Int32(NetworkConnection _target, byte[] _samples, int _offset) { }
+.work/dumper-output/dump.cs:322330:	protected static void InvokeUserCode_TargetGetVoice__NetworkConnection__Byte[]__Int32(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:326325:	public void OnDiscoveredServer(DiscoveryResponse response, IPEndPoint endpoint) { }
+.work/dumper-output/dump.cs:330710:	public static CustomNetworkManager.CustomCharacterMessage _Read_CustomNetworkManager/CustomCharacterMessage(NetworkReader reader) { }
+.work/dumper-output/dump.cs:330713:	public static void _Write_CustomNetworkManager/CustomCharacterMessage(NetworkWriter writer, CustomNetworkManager.CustomCharacterMessage value) { }
+.work/dumper-output/dump.cs:352915:	public static readonly DerObjectIdentifier NetscapeBaseUrl; // 0x10
+.work/dumper-output/dump.cs:374879:internal interface IPlayerEditorConnectionNative // TypeDefIndex: 5019
+.work/dumper-output/dump.cs:374887:	public abstract void DisconnectAll();
+.work/dumper-output/dump.cs:374905:	public abstract bool IsConnected();
+.work/dumper-output/dump.cs:374909:[NativeHeader("Runtime/Export/PlayerConnection/PlayerConnectionInternal.bindings.h")]
+.work/dumper-output/dump.cs:374910:internal class PlayerConnectionInternal : IPlayerEditorConnectionNative // TypeDefIndex: 5020
+.work/dumper-output/dump.cs:374915:	private void UnityEngine.IPlayerEditorConnectionNative.SendMessage(Guid messageId, byte[] data, int playerId) { }
+.work/dumper-output/dump.cs:374918:	private bool UnityEngine.IPlayerEditorConnectionNative.TrySendMessage(Guid messageId, byte[] data, int playerId) { }
+.work/dumper-output/dump.cs:374921:	private void UnityEngine.IPlayerEditorConnectionNative.Poll() { }
+.work/dumper-output/dump.cs:374924:	private void UnityEngine.IPlayerEditorConnectionNative.RegisterInternal(Guid messageId) { }
+.work/dumper-output/dump.cs:374927:	private void UnityEngine.IPlayerEditorConnectionNative.UnregisterInternal(Guid messageId) { }
+.work/dumper-output/dump.cs:374930:	private void UnityEngine.IPlayerEditorConnectionNative.Initialize() { }
+.work/dumper-output/dump.cs:374933:	private bool UnityEngine.IPlayerEditorConnectionNative.IsConnected() { }
+.work/dumper-output/dump.cs:374936:	private void UnityEngine.IPlayerEditorConnectionNative.DisconnectAll() { }
+.work/dumper-output/dump.cs:374938:	[FreeFunction("PlayerConnection_Bindings::IsConnected")]
+.work/dumper-output/dump.cs:374940:	private static bool IsConnected() { }
+.work/dumper-output/dump.cs:374942:	[FreeFunction("PlayerConnection_Bindings::Initialize")]
+.work/dumper-output/dump.cs:374946:	[FreeFunction("PlayerConnection_Bindings::RegisterInternal")]
+.work/dumper-output/dump.cs:374950:	[FreeFunction("PlayerConnection_Bindings::UnregisterInternal")]
+.work/dumper-output/dump.cs:374954:	[FreeFunction("PlayerConnection_Bindings::SendMessage")]
+.work/dumper-output/dump.cs:374958:	[FreeFunction("PlayerConnection_Bindings::TrySendMessage")]
+.work/dumper-output/dump.cs:374962:	[FreeFunction("PlayerConnection_Bindings::PollInternal")]
+.work/dumper-output/dump.cs:374966:	[FreeFunction("PlayerConnection_Bindings::DisconnectAll")]
+.work/dumper-output/dump.cs:374968:	private static void DisconnectAll() { }
+.work/dumper-output/dump.cs:382161:public struct EarlyUpdate.PollPlayerConnection // TypeDefIndex: 5230
+.work/dumper-output/dump.cs:382166:public struct EarlyUpdate.PollHtcsPlayerConnection // TypeDefIndex: 5231
+.work/dumper-output/dump.cs:382186:public struct EarlyUpdate.UnityWebRequestUpdate // TypeDefIndex: 5235
+.work/dumper-output/dump.cs:382551:public struct PreLateUpdate.UpdateNetworkManager // TypeDefIndex: 5307
+.work/dumper-output/dump.cs:383514:// Namespace: UnityEngine.Networking.PlayerConnection
+.work/dumper-output/dump.cs:383530:private sealed class PlayerConnection.<>c__DisplayClass12_0 // TypeDefIndex: 5376
+.work/dumper-output/dump.cs:383541:	internal bool <Register>b__0(PlayerEditorConnectionEvents.MessageTypeSubscribers x) { }
+.work/dumper-output/dump.cs:383546:private sealed class PlayerConnection.<>c__DisplayClass13_0 // TypeDefIndex: 5377
+.work/dumper-output/dump.cs:383557:	internal bool <Unregister>b__0(PlayerEditorConnectionEvents.MessageTypeSubscribers x) { }
+.work/dumper-output/dump.cs:383562:private sealed class PlayerConnection.<>c__DisplayClass20_0 // TypeDefIndex: 5378
+.work/dumper-output/dump.cs:383576:// Namespace: UnityEngine.Networking.PlayerConnection
+.work/dumper-output/dump.cs:383578:public class PlayerConnection : ScriptableObject // TypeDefIndex: 5379
+.work/dumper-output/dump.cs:383581:	internal static IPlayerEditorConnectionNative connectionNative; // 0x0
+.work/dumper-output/dump.cs:383583:	private PlayerEditorConnectionEvents m_PlayerEditorConnectionEvents; // 0x18
+.work/dumper-output/dump.cs:383585:	private List<int> m_connectedPlayers; // 0x20
+.work/dumper-output/dump.cs:383587:	private static PlayerConnection s_Instance; // 0x8
+.work/dumper-output/dump.cs:383590:	public static PlayerConnection instance { get; }
+.work/dumper-output/dump.cs:383591:	public bool isConnected { get; }
+.work/dumper-output/dump.cs:383596:	public static PlayerConnection get_instance() { }
+.work/dumper-output/dump.cs:383599:	public bool get_isConnected() { }
+.work/dumper-output/dump.cs:383602:	private static PlayerConnection CreateInstance() { }
+.work/dumper-output/dump.cs:383608:	private IPlayerEditorConnectionNative GetConnectionNativeApi() { }
+.work/dumper-output/dump.cs:383617:	public void RegisterConnection(UnityAction<int> callback) { }
+.work/dumper-output/dump.cs:383620:	public void RegisterDisconnection(UnityAction<int> callback) { }
+.work/dumper-output/dump.cs:383623:	public void UnregisterConnection(UnityAction<int> callback) { }
+.work/dumper-output/dump.cs:383626:	public void UnregisterDisconnection(UnityAction<int> callback) { }
+.work/dumper-output/dump.cs:383638:	public void DisconnectAll() { }
+.work/dumper-output/dump.cs:383646:	private static void ConnectedCallbackInternal(int playerId) { }
+.work/dumper-output/dump.cs:383650:	private static void DisconnectedCallback(int playerId) { }
+.work/dumper-output/dump.cs:383658:public class PlayerEditorConnectionEvents.MessageEvent : UnityEvent<MessageEventArgs> // TypeDefIndex: 5380
+.work/dumper-output/dump.cs:383668:public class PlayerEditorConnectionEvents.ConnectionChangeEvent : UnityEvent<int> // TypeDefIndex: 5381
+.work/dumper-output/dump.cs:383678:public class PlayerEditorConnectionEvents.MessageTypeSubscribers // TypeDefIndex: 5382
+.work/dumper-output/dump.cs:383684:	public PlayerEditorConnectionEvents.MessageEvent messageCallback; // 0x20
+.work/dumper-output/dump.cs:383701:// Namespace: UnityEngine.Networking.PlayerConnection
+.work/dumper-output/dump.cs:383703:internal class PlayerEditorConnectionEvents // TypeDefIndex: 5383
+.work/dumper-output/dump.cs:383707:	private List<PlayerEditorConnectionEvents.MessageTypeSubscribers> m_MessageTypeSubscribers; // 0x10
+.work/dumper-output/dump.cs:383708:	private Dictionary<Guid, PlayerEditorConnectionEvents.MessageTypeSubscribers> m_SubscriberLookup; // 0x18
+.work/dumper-output/dump.cs:383710:	public PlayerEditorConnectionEvents.ConnectionChangeEvent connectionEvent; // 0x20
+.work/dumper-output/dump.cs:383712:	public PlayerEditorConnectionEvents.ConnectionChangeEvent disconnectionEvent; // 0x28
+.work/dumper-output/dump.cs:383715:	public IReadOnlyList<PlayerEditorConnectionEvents.MessageTypeSubscribers> messageTypeSubscribers { get; }
+.work/dumper-output/dump.cs:383720:	public IReadOnlyList<PlayerEditorConnectionEvents.MessageTypeSubscribers> get_messageTypeSubscribers() { }
+.work/dumper-output/dump.cs:388543:public sealed class UnityTls.unitytls_interface_struct.unitytls_tlsctx_create_server_t : MulticastDelegate // TypeDefIndex: 5585
+.work/dumper-output/dump.cs:388784:	public UnityTls.unitytls_interface_struct.unitytls_tlsctx_create_server_t unitytls_tlsctx_create_server; // 0xA0
+.work/dumper-output/dump.cs:388843:	private MonoTlsConnectionInfo connectioninfo; // 0xA0
+.work/dumper-output/dump.cs:388958:	public override bool SupportsConnectionInfo { get; }
+.work/dumper-output/dump.cs:388977:	public override bool get_SupportsConnectionInfo() { }
+.work/dumper-output/dump.cs:401884:public class IPEndPoint : EndPoint // TypeDefIndex: 5839
+.work/dumper-output/dump.cs:401892:	internal static IPEndPoint Any; // 0x0
+.work/dumper-output/dump.cs:401893:	internal static IPEndPoint IPv6Any; // 0x8
+.work/dumper-output/dump.cs:401918:	public override SocketAddress Serialize() { }
+.work/dumper-output/dump.cs:401921:	public override EndPoint Create(SocketAddress socketAddress) { }
+.work/dumper-output/dump.cs:401976:public abstract class EndPoint // TypeDefIndex: 5843
+.work/dumper-output/dump.cs:401987:	public virtual SocketAddress Serialize() { }
+.work/dumper-output/dump.cs:401990:	public virtual EndPoint Create(SocketAddress socketAddress) { }
+.work/dumper-output/dump.cs:402168:public class SocketAddress // TypeDefIndex: 5853
+.work/dumper-output/dump.cs:402205:	internal IPEndPoint GetIPEndPoint() { }
+.work/dumper-output/dump.cs:402259:	public const WebExceptionStatus ConnectFailure = 2;
+.work/dumper-output/dump.cs:402265:	public const WebExceptionStatus ConnectionClosed = 8;
+.work/dumper-output/dump.cs:402806:	private string m_connectionGroupName; // 0x20
+.work/dumper-output/dump.cs:403307:	private bool useConnect; // 0x1A
+.work/dumper-output/dump.cs:403313:	private int connectionLeaseTimeout; // 0x34
+.work/dumper-output/dump.cs:403319:	private int connectionLimit; // 0x50
+.work/dumper-output/dump.cs:403329:	internal bool UseConnect { set; }
+.work/dumper-output/dump.cs:403334:	internal void .ctor(ServicePointManager.SPKey key, Uri uri, int connectionLimit, int maxIdleTime) { }
+.work/dumper-output/dump.cs:403356:	internal void set_UseConnect(bool value) { }
+.work/dumper-output/dump.cs:403368:	private bool use_connect; // 0x20
+.work/dumper-output/dump.cs:403376:	public void .ctor(Uri uri, Uri proxy, bool use_connect) { }
+.work/dumper-output/dump.cs:403394:	private static int defaultConnectionLimit; // 0x10
+.work/dumper-output/dump.cs:403431:private class ServicePointScheduler.ConnectionGroup // TypeDefIndex: 5901
+.work/dumper-output/dump.cs:403440:	private LinkedList<WebConnection> connections; // 0x28
+.work/dumper-output/dump.cs:403493:	private ServicePointScheduler.ConnectionGroup defaultGroup; // 0x28
+.work/dumper-output/dump.cs:403494:	private LinkedList<ValueTuple<ServicePointScheduler.ConnectionGroup, WebOperation>> operations; // 0x30
+.work/dumper-output/dump.cs:403495:	private LinkedList<ValueTuple<ServicePointScheduler.ConnectionGroup, WebConnection, Task>> idleConnections; // 0x38
+.work/dumper-output/dump.cs:403496:	private int connectionLimit; // 0x40
+.work/dumper-output/dump.cs:403511:	public void .ctor(ServicePoint servicePoint, int connectionLimit, int maxIdleTime) { }
+.work/dumper-output/dump.cs:403515:internal class WebConnection : IDisposable // TypeDefIndex: 5905
+.work/dumper-output/dump.cs:403522:	private Socket socket; // 0x28
+.work/dumper-output/dump.cs:403524:	private WebConnectionTunnel tunnel; // 0x38
+.work/dumper-output/dump.cs:403536:	private void CloseSocket() { }
+.work/dumper-output/dump.cs:403549:internal class WebConnectionTunnel // TypeDefIndex: 5906
+.work/dumper-output/dump.cs:403779:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:403783:	private readonly Socket _streamSocket; // 0x28
+.work/dumper-output/dump.cs:403784:	private readonly bool _ownsSocket; // 0x30
+.work/dumper-output/dump.cs:403802:	public void .ctor(Socket socket, bool ownsSocket) { }
+.work/dumper-output/dump.cs:403805:	public void .ctor(Socket socket, FileAccess access, bool ownsSocket) { }
+.work/dumper-output/dump.cs:403884:private sealed class Socket.CachedEventArgs // TypeDefIndex: 5922
+.work/dumper-output/dump.cs:403887:	public Socket.TaskSocketAsyncEventArgs<Socket> TaskAccept; // 0x10
+.work/dumper-output/dump.cs:403888:	public Socket.Int32TaskSocketAsyncEventArgs TaskReceive; // 0x18
+.work/dumper-output/dump.cs:403889:	public Socket.Int32TaskSocketAsyncEventArgs TaskSend; // 0x20
+.work/dumper-output/dump.cs:403890:	public Socket.AwaitableSocketAsyncEventArgs ValueTaskReceive; // 0x28
+.work/dumper-output/dump.cs:403891:	public Socket.AwaitableSocketAsyncEventArgs ValueTaskSend; // 0x30
+.work/dumper-output/dump.cs:403900:private class Socket.TaskSocketAsyncEventArgs<TResult> : SocketAsyncEventArgs // TypeDefIndex: 5923
+.work/dumper-output/dump.cs:403913:	|-Socket.TaskSocketAsyncEventArgs<int>..ctor
+.work/dumper-output/dump.cs:403916:	|-Socket.TaskSocketAsyncEventArgs<object>..ctor
+.work/dumper-output/dump.cs:403919:	|-Socket.TaskSocketAsyncEventArgs<__Il2CppFullySharedGenericType>..ctor
+.work/dumper-output/dump.cs:403927:	|-Socket.TaskSocketAsyncEventArgs<int>.GetCompletionResponsibility
+.work/dumper-output/dump.cs:403930:	|-Socket.TaskSocketAsyncEventArgs<object>.GetCompletionResponsibility
+.work/dumper-output/dump.cs:403933:	|-Socket.TaskSocketAsyncEventArgs<__Il2CppFullySharedGenericType>.GetCompletionResponsibility
+.work/dumper-output/dump.cs:403938:private sealed class Socket.Int32TaskSocketAsyncEventArgs : Socket.TaskSocketAsyncEventArgs<int> // TypeDefIndex: 5924
+.work/dumper-output/dump.cs:403952:private sealed class Socket.AwaitableSocketAsyncEventArgs.<>c // TypeDefIndex: 5925
+.work/dumper-output/dump.cs:403955:	public static readonly Socket.AwaitableSocketAsyncEventArgs.<>c <>9; // 0x0
+.work/dumper-output/dump.cs:403981:internal sealed class Socket.AwaitableSocketAsyncEventArgs : SocketAsyncEventArgs, IValueTaskSource, IValueTaskSource<int> // TypeDefIndex: 5926
+.work/dumper-output/dump.cs:403984:	internal static readonly Socket.AwaitableSocketAsyncEventArgs Reserved; // 0x0
+.work/dumper-output/dump.cs:404017:	protected override void OnCompleted(SocketAsyncEventArgs _) { }
+.work/dumper-output/dump.cs:404020:	public ValueTask<int> ReceiveAsync(Socket socket) { }
+.work/dumper-output/dump.cs:404023:	public ValueTask SendAsyncForNetworkStream(Socket socket) { }
+.work/dumper-output/dump.cs:404047:	private void ThrowException(SocketError error) { }
+.work/dumper-output/dump.cs:404050:	private Exception CreateException(SocketError error) { }
+.work/dumper-output/dump.cs:404057:private struct Socket.WSABUF // TypeDefIndex: 5927
+.work/dumper-output/dump.cs:404067:private sealed class Socket.<>c // TypeDefIndex: 5928
+.work/dumper-output/dump.cs:404070:	public static readonly Socket.<>c <>9; // 0x0
+.work/dumper-output/dump.cs:404071:	public static Func<Socket.CachedEventArgs> <>9__14_0; // 0x8
+.work/dumper-output/dump.cs:404072:	public static Func<Socket.AwaitableSocketAsyncEventArgs> <>9__14_1; // 0x10
+.work/dumper-output/dump.cs:404075:	public static Func<Socket.CachedEventArgs> <>9__22_0; // 0x28
+.work/dumper-output/dump.cs:404076:	public static Func<Socket.AwaitableSocketAsyncEventArgs> <>9__22_1; // 0x30
+.work/dumper-output/dump.cs:404092:	internal Socket.CachedEventArgs <ReceiveAsync>b__14_0() { }
+.work/dumper-output/dump.cs:404095:	internal Socket.AwaitableSocketAsyncEventArgs <ReceiveAsync>b__14_1() { }
+.work/dumper-output/dump.cs:404104:	internal Socket.CachedEventArgs <SendAsyncForNetworkStream>b__22_0() { }
+.work/dumper-output/dump.cs:404107:	internal Socket.AwaitableSocketAsyncEventArgs <SendAsyncForNetworkStream>b__22_1() { }
+.work/dumper-output/dump.cs:404125:	internal void <.cctor>b__367_0(object s, SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:404128:	internal void <.cctor>b__367_1(object s, SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:404131:	internal void <.cctor>b__367_2(object s, SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:404181:private sealed class Socket.<>c__DisplayClass298_0 // TypeDefIndex: 5929
+.work/dumper-output/dump.cs:404197:private sealed class Socket.<>c__DisplayClass311_0 // TypeDefIndex: 5930
+.work/dumper-output/dump.cs:404213:private sealed class Socket.<>c__DisplayClass355_0 // TypeDefIndex: 5931
+.work/dumper-output/dump.cs:404216:	public Socket <>4__this; // 0x10
+.work/dumper-output/dump.cs:404229:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404230:public class Socket : IDisposable // TypeDefIndex: 5932
+.work/dumper-output/dump.cs:404233:	private static readonly EventHandler<SocketAsyncEventArgs> AcceptCompletedHandler; // 0x0
+.work/dumper-output/dump.cs:404234:	private static readonly EventHandler<SocketAsyncEventArgs> ReceiveCompletedHandler; // 0x8
+.work/dumper-output/dump.cs:404235:	private static readonly EventHandler<SocketAsyncEventArgs> SendCompletedHandler; // 0x10
+.work/dumper-output/dump.cs:404236:	private static readonly Socket.TaskSocketAsyncEventArgs<Socket> s_rentedSocketSentinel; // 0x18
+.work/dumper-output/dump.cs:404237:	private static readonly Socket.Int32TaskSocketAsyncEventArgs s_rentedInt32Sentinel; // 0x20
+.work/dumper-output/dump.cs:404239:	private Socket.CachedEventArgs _cachedTaskEventArgs; // 0x10
+.work/dumper-output/dump.cs:404248:	private const int SOCKET_CLOSED_CODE = 10004;
+.work/dumper-output/dump.cs:404249:	private const string TIMEOUT_EXCEPTION_MSG = "A connection attempt failed because the connected party did not properly respondafter a period of time, or established connection failed because connected host has failed to respond";
+.work/dumper-output/dump.cs:404255:	private SocketType socketType; // 0x24
+.work/dumper-output/dump.cs:404257:	internal SafeSocketHandle m_Handle; // 0x30
+.work/dumper-output/dump.cs:404258:	internal EndPoint seed_endpoint; // 0x38
+.work/dumper-output/dump.cs:404263:	internal bool is_connected; // 0x52
+.work/dumper-output/dump.cs:404265:	internal bool connect_in_progress; // 0x58
+.work/dumper-output/dump.cs:404270:	private static AsyncCallback ConnectAsyncCallback; // 0x58
+.work/dumper-output/dump.cs:404271:	private static IOAsyncCallback BeginConnectCallback; // 0x60
+.work/dumper-output/dump.cs:404272:	private static AsyncCallback DisconnectAsyncCallback; // 0x68
+.work/dumper-output/dump.cs:404273:	private static IOAsyncCallback BeginDisconnectCallback; // 0x70
+.work/dumper-output/dump.cs:404288:	public SocketType SocketType { get; }
+.work/dumper-output/dump.cs:404301:	public EndPoint LocalEndPoint { get; }
+.work/dumper-output/dump.cs:404303:	public bool Connected { get; }
+.work/dumper-output/dump.cs:404305:	public EndPoint RemoteEndPoint { get; }
+.work/dumper-output/dump.cs:404311:	internal ValueTask<int> ReceiveAsync(Memory<byte> buffer, SocketFlags socketFlags, bool fromNetworkStream, CancellationToken cancellationToken) { }
+.work/dumper-output/dump.cs:404314:	private Task<int> ReceiveAsyncApm(Memory<byte> buffer, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404317:	internal ValueTask SendAsyncForNetworkStream(ReadOnlyMemory<byte> buffer, SocketFlags socketFlags, CancellationToken cancellationToken) { }
+.work/dumper-output/dump.cs:404320:	private Task<int> SendAsyncApm(ReadOnlyMemory<byte> buffer, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404323:	private static void CompleteAccept(Socket s, Socket.TaskSocketAsyncEventArgs<Socket> saea) { }
+.work/dumper-output/dump.cs:404326:	private static void CompleteSendReceive(Socket s, Socket.Int32TaskSocketAsyncEventArgs saea, bool isReceive) { }
+.work/dumper-output/dump.cs:404329:	private static Exception GetException(SocketError error, bool wrapExceptionsInIOExceptions = False) { }
+.work/dumper-output/dump.cs:404332:	private void ReturnSocketAsyncEventArgs(Socket.Int32TaskSocketAsyncEventArgs saea, bool isReceive) { }
+.work/dumper-output/dump.cs:404335:	private void ReturnSocketAsyncEventArgs(Socket.TaskSocketAsyncEventArgs<Socket> saea) { }
+.work/dumper-output/dump.cs:404338:	public void .ctor(AddressFamily addressFamily, SocketType socketType, ProtocolType protocolType) { }
+.work/dumper-output/dump.cs:404353:	public SocketType get_SocketType() { }
+.work/dumper-output/dump.cs:404389:	public int Send(IList<ArraySegment<byte>> buffers, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404392:	public int Send(byte[] buffer, int offset, int size, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404395:	public int Receive(byte[] buffer, int offset, int size, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404398:	public int Receive(IList<ArraySegment<byte>> buffers, SocketFlags socketFlags) { }
+.work/dumper-output/dump.cs:404404:	public IAsyncResult BeginSend(byte[] buffer, int offset, int size, SocketFlags socketFlags, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404410:	public IAsyncResult BeginReceive(byte[] buffer, int offset, int size, SocketFlags socketFlags, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404422:	internal static void InitializeSockets() { }
+.work/dumper-output/dump.cs:404431:	internal void InternalShutdown(SocketShutdown how) { }
+.work/dumper-output/dump.cs:404434:	internal void .ctor(AddressFamily family, SocketType type, ProtocolType proto, SafeSocketHandle safe_handle) { }
+.work/dumper-output/dump.cs:404437:	private void SocketDefaults() { }
+.work/dumper-output/dump.cs:404440:	private static IntPtr Socket_icall(AddressFamily family, SocketType type, ProtocolType proto, out int error) { }
+.work/dumper-output/dump.cs:404452:	public EndPoint get_LocalEndPoint() { }
+.work/dumper-output/dump.cs:404455:	private static SocketAddress LocalEndPoint_internal(SafeSocketHandle safeHandle, int family, out int error) { }
+.work/dumper-output/dump.cs:404458:	private static SocketAddress LocalEndPoint_icall(IntPtr socket, int family, out int error) { }
+.work/dumper-output/dump.cs:404467:	private static void Blocking_internal(SafeSocketHandle safeHandle, bool block, out int error) { }
+.work/dumper-output/dump.cs:404470:	internal static void Blocking_icall(IntPtr socket, bool block, out int error) { }
+.work/dumper-output/dump.cs:404473:	public bool get_Connected() { }
+.work/dumper-output/dump.cs:404479:	public EndPoint get_RemoteEndPoint() { }
+.work/dumper-output/dump.cs:404482:	private static SocketAddress RemoteEndPoint_internal(SafeSocketHandle safeHandle, int family, out int error) { }
+.work/dumper-output/dump.cs:404485:	private static SocketAddress RemoteEndPoint_icall(IntPtr socket, int family, out int error) { }
+.work/dumper-output/dump.cs:404491:	private static bool Poll_internal(SafeSocketHandle safeHandle, SelectMode mode, int timeout, out int error) { }
+.work/dumper-output/dump.cs:404494:	private static bool Poll_icall(IntPtr socket, SelectMode mode, int timeout, out int error) { }
+.work/dumper-output/dump.cs:404497:	public Socket Accept() { }
+.work/dumper-output/dump.cs:404500:	internal void Accept(Socket acceptSocket) { }
+.work/dumper-output/dump.cs:404503:	public Socket EndAccept(IAsyncResult asyncResult) { }
+.work/dumper-output/dump.cs:404506:	public Socket EndAccept(out byte[] buffer, out int bytesTransferred, IAsyncResult asyncResult) { }
+.work/dumper-output/dump.cs:404509:	private static SafeSocketHandle Accept_internal(SafeSocketHandle safeHandle, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404515:	public void Bind(EndPoint localEP) { }
+.work/dumper-output/dump.cs:404518:	private static void Bind_internal(SafeSocketHandle safeHandle, SocketAddress sa, out int error) { }
+.work/dumper-output/dump.cs:404521:	private static void Bind_icall(IntPtr sock, SocketAddress sa, out int error) { }
+.work/dumper-output/dump.cs:404527:	private static void Listen_internal(SafeSocketHandle safeHandle, int backlog, out int error) { }
+.work/dumper-output/dump.cs:404533:	public void Connect(IPAddress address, int port) { }
+.work/dumper-output/dump.cs:404536:	public void Connect(EndPoint remoteEP) { }
+.work/dumper-output/dump.cs:404539:	private static bool BeginMConnect(SocketAsyncResult sockares) { }
+.work/dumper-output/dump.cs:404542:	private static bool BeginSConnect(SocketAsyncResult sockares) { }
+.work/dumper-output/dump.cs:404545:	public void EndConnect(IAsyncResult asyncResult) { }
+.work/dumper-output/dump.cs:404548:	private static void Connect_internal(SafeSocketHandle safeHandle, SocketAddress sa, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404551:	private static void Connect_icall(IntPtr sock, SocketAddress sa, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404554:	public void Disconnect(bool reuseSocket) { }
+.work/dumper-output/dump.cs:404557:	public void EndDisconnect(IAsyncResult asyncResult) { }
+.work/dumper-output/dump.cs:404560:	private static void Disconnect_internal(SafeSocketHandle safeHandle, bool reuse, out int error) { }
+.work/dumper-output/dump.cs:404563:	private static void Disconnect_icall(IntPtr sock, bool reuse, out int error) { }
+.work/dumper-output/dump.cs:404566:	public int Receive(byte[] buffer, int offset, int size, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404569:	private int Receive(Memory<byte> buffer, int offset, int size, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404573:	public int Receive(IList<ArraySegment<byte>> buffers, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404576:	public int Receive(Span<byte> buffer, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404579:	public int Send(ReadOnlySpan<byte> buffer, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404582:	public bool ReceiveAsync(SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:404585:	public IAsyncResult BeginReceive(byte[] buffer, int offset, int size, SocketFlags socketFlags, out SocketError errorCode, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404588:	public int EndReceive(IAsyncResult asyncResult, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404591:	private static int Receive_internal(SafeSocketHandle safeHandle, Socket.WSABUF* bufarray, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404594:	private static int Receive_array_icall(IntPtr sock, Socket.WSABUF* bufarray, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404597:	private static int Receive_internal(SafeSocketHandle safeHandle, byte* buffer, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404600:	private static int Receive_icall(IntPtr sock, byte* buffer, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404603:	public int ReceiveFrom(byte[] buffer, int offset, int size, SocketFlags socketFlags, ref EndPoint remoteEP) { }
+.work/dumper-output/dump.cs:404606:	internal int ReceiveFrom(byte[] buffer, int offset, int size, SocketFlags socketFlags, ref EndPoint remoteEP, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404609:	private int ReceiveFrom(Memory<byte> buffer, int offset, int size, SocketFlags socketFlags, ref EndPoint remoteEP, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404612:	public IAsyncResult BeginReceiveFrom(byte[] buffer, int offset, int size, SocketFlags socketFlags, ref EndPoint remoteEP, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404615:	public int EndReceiveFrom(IAsyncResult asyncResult, ref EndPoint endPoint) { }
+.work/dumper-output/dump.cs:404618:	private int EndReceiveFrom_internal(SocketAsyncResult sockares, SocketAsyncEventArgs ares) { }
+.work/dumper-output/dump.cs:404621:	private static int ReceiveFrom_internal(SafeSocketHandle safeHandle, byte* buffer, int count, SocketFlags flags, ref SocketAddress sockaddr, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404624:	private static int ReceiveFrom_icall(IntPtr sock, byte* buffer, int count, SocketFlags flags, ref SocketAddress sockaddr, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404627:	public int Send(byte[] buffer, int offset, int size, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404631:	public int Send(IList<ArraySegment<byte>> buffers, SocketFlags socketFlags, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404634:	public bool SendAsync(SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:404637:	public IAsyncResult BeginSend(byte[] buffer, int offset, int size, SocketFlags socketFlags, out SocketError errorCode, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404640:	private static void BeginSendCallback(SocketAsyncResult sockares, int sent_so_far) { }
+.work/dumper-output/dump.cs:404643:	public int EndSend(IAsyncResult asyncResult, out SocketError errorCode) { }
+.work/dumper-output/dump.cs:404646:	private static int Send_internal(SafeSocketHandle safeHandle, Socket.WSABUF* bufarray, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404649:	private static int Send_array_icall(IntPtr sock, Socket.WSABUF* bufarray, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404652:	private static int Send_internal(SafeSocketHandle safeHandle, byte* buffer, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404655:	private static int Send_icall(IntPtr sock, byte* buffer, int count, SocketFlags flags, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404658:	public int SendTo(byte[] buffer, int offset, int size, SocketFlags socketFlags, EndPoint remoteEP) { }
+.work/dumper-output/dump.cs:404661:	private int SendTo(Memory<byte> buffer, int offset, int size, SocketFlags socketFlags, EndPoint remoteEP) { }
+.work/dumper-output/dump.cs:404664:	public IAsyncResult BeginSendTo(byte[] buffer, int offset, int size, SocketFlags socketFlags, EndPoint remoteEP, AsyncCallback callback, object state) { }
+.work/dumper-output/dump.cs:404667:	private static void BeginSendToCallback(SocketAsyncResult sockares, int sent_so_far) { }
+.work/dumper-output/dump.cs:404673:	private static int SendTo_internal(SafeSocketHandle safeHandle, byte* buffer, int count, SocketFlags flags, SocketAddress sa, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404676:	private static int SendTo_icall(IntPtr sock, byte* buffer, int count, SocketFlags flags, SocketAddress sa, out int error, bool blocking) { }
+.work/dumper-output/dump.cs:404679:	public object GetSocketOption(SocketOptionLevel optionLevel, SocketOptionName optionName) { }
+.work/dumper-output/dump.cs:404682:	private static void GetSocketOption_obj_internal(SafeSocketHandle safeHandle, SocketOptionLevel level, SocketOptionName name, out object obj_val, out int error) { }
+.work/dumper-output/dump.cs:404685:	private static void GetSocketOption_obj_icall(IntPtr socket, SocketOptionLevel level, SocketOptionName name, out object obj_val, out int error) { }
+.work/dumper-output/dump.cs:404688:	public void SetSocketOption(SocketOptionLevel optionLevel, SocketOptionName optionName, int optionValue) { }
+.work/dumper-output/dump.cs:404691:	private static void SetSocketOption_internal(SafeSocketHandle safeHandle, SocketOptionLevel level, SocketOptionName name, object obj_val, byte[] byte_val, int int_val, out int error) { }
+.work/dumper-output/dump.cs:404694:	private static void SetSocketOption_icall(IntPtr socket, SocketOptionLevel level, SocketOptionName name, object obj_val, byte[] byte_val, int int_val, out int error) { }
+.work/dumper-output/dump.cs:404700:	private static int IOControl_internal(SafeSocketHandle safeHandle, int ioctl_code, byte[] input, byte[] output, out int error) { }
+.work/dumper-output/dump.cs:404712:	internal static void Close_icall(IntPtr socket, out int error) { }
+.work/dumper-output/dump.cs:404715:	private static void Shutdown_internal(SafeSocketHandle safeHandle, SocketShutdown how, out int error) { }
+.work/dumper-output/dump.cs:404718:	internal static void Shutdown_icall(IntPtr socket, SocketShutdown how, out int error) { }
+.work/dumper-output/dump.cs:404739:	private SocketAsyncResult ValidateEndIAsyncResult(IAsyncResult ares, string methodName, string argName) { }
+.work/dumper-output/dump.cs:404745:	private void InitSocketAsyncEventArgs(SocketAsyncEventArgs e, AsyncCallback callback, object state, SocketOperation operation) { }
+.work/dumper-output/dump.cs:404748:	private SocketAsyncOperation SocketOperationToSocketAsyncOperation(SocketOperation op) { }
+.work/dumper-output/dump.cs:404751:	private IPEndPoint RemapIPEndPoint(IPEndPoint input) { }
+.work/dumper-output/dump.cs:404754:	internal static void cancel_blocking_socket_operation(Thread thread) { }
+.work/dumper-output/dump.cs:404769:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404771:public class SocketException : Win32Exception // TypeDefIndex: 5933
+.work/dumper-output/dump.cs:404774:	private EndPoint m_EndPoint; // 0x90
+.work/dumper-output/dump.cs:404778:	public SocketError SocketErrorCode { get; }
+.work/dumper-output/dump.cs:404795:	internal void .ctor(SocketError socketError) { }
+.work/dumper-output/dump.cs:404804:	public SocketError get_SocketErrorCode() { }
+.work/dumper-output/dump.cs:404807:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404845:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404861:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404872:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404895:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404899:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404931:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404941:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404942:public enum SocketAsyncOperation // TypeDefIndex: 5941
+.work/dumper-output/dump.cs:404946:	public const SocketAsyncOperation None = 0;
+.work/dumper-output/dump.cs:404947:	public const SocketAsyncOperation Accept = 1;
+.work/dumper-output/dump.cs:404948:	public const SocketAsyncOperation Connect = 2;
+.work/dumper-output/dump.cs:404949:	public const SocketAsyncOperation Disconnect = 3;
+.work/dumper-output/dump.cs:404950:	public const SocketAsyncOperation Receive = 4;
+.work/dumper-output/dump.cs:404951:	public const SocketAsyncOperation ReceiveFrom = 5;
+.work/dumper-output/dump.cs:404952:	public const SocketAsyncOperation ReceiveMessageFrom = 6;
+.work/dumper-output/dump.cs:404953:	public const SocketAsyncOperation Send = 7;
+.work/dumper-output/dump.cs:404954:	public const SocketAsyncOperation SendPackets = 8;
+.work/dumper-output/dump.cs:404955:	public const SocketAsyncOperation SendTo = 9;
+.work/dumper-output/dump.cs:404958:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404974:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:404975:public enum SocketError // TypeDefIndex: 5943
+.work/dumper-output/dump.cs:404979:	public const SocketError Success = 0;
+.work/dumper-output/dump.cs:404980:	public const SocketError SocketError = -1;
+.work/dumper-output/dump.cs:404981:	public const SocketError Interrupted = 10004;
+.work/dumper-output/dump.cs:404982:	public const SocketError AccessDenied = 10013;
+.work/dumper-output/dump.cs:404983:	public const SocketError Fault = 10014;
+.work/dumper-output/dump.cs:404984:	public const SocketError InvalidArgument = 10022;
+.work/dumper-output/dump.cs:404985:	public const SocketError TooManyOpenSockets = 10024;
+.work/dumper-output/dump.cs:404986:	public const SocketError WouldBlock = 10035;
+.work/dumper-output/dump.cs:404987:	public const SocketError InProgress = 10036;
+.work/dumper-output/dump.cs:404988:	public const SocketError AlreadyInProgress = 10037;
+.work/dumper-output/dump.cs:404989:	public const SocketError NotSocket = 10038;
+.work/dumper-output/dump.cs:404990:	public const SocketError DestinationAddressRequired = 10039;
+.work/dumper-output/dump.cs:404991:	public const SocketError MessageSize = 10040;
+.work/dumper-output/dump.cs:404992:	public const SocketError ProtocolType = 10041;
+.work/dumper-output/dump.cs:404993:	public const SocketError ProtocolOption = 10042;
+.work/dumper-output/dump.cs:404994:	public const SocketError ProtocolNotSupported = 10043;
+.work/dumper-output/dump.cs:404995:	public const SocketError SocketNotSupported = 10044;
+.work/dumper-output/dump.cs:404996:	public const SocketError OperationNotSupported = 10045;
+.work/dumper-output/dump.cs:404997:	public const SocketError ProtocolFamilyNotSupported = 10046;
+.work/dumper-output/dump.cs:404998:	public const SocketError AddressFamilyNotSupported = 10047;
+.work/dumper-output/dump.cs:404999:	public const SocketError AddressAlreadyInUse = 10048;
+.work/dumper-output/dump.cs:405000:	public const SocketError AddressNotAvailable = 10049;
+.work/dumper-output/dump.cs:405001:	public const SocketError NetworkDown = 10050;
+.work/dumper-output/dump.cs:405002:	public const SocketError NetworkUnreachable = 10051;
+.work/dumper-output/dump.cs:405003:	public const SocketError NetworkReset = 10052;
+.work/dumper-output/dump.cs:405004:	public const SocketError ConnectionAborted = 10053;
+.work/dumper-output/dump.cs:405005:	public const SocketError ConnectionReset = 10054;
+.work/dumper-output/dump.cs:405006:	public const SocketError NoBufferSpaceAvailable = 10055;
+.work/dumper-output/dump.cs:405007:	public const SocketError IsConnected = 10056;
+.work/dumper-output/dump.cs:405008:	public const SocketError NotConnected = 10057;
+.work/dumper-output/dump.cs:405009:	public const SocketError Shutdown = 10058;
+.work/dumper-output/dump.cs:405010:	public const SocketError TimedOut = 10060;
+.work/dumper-output/dump.cs:405011:	public const SocketError ConnectionRefused = 10061;
+.work/dumper-output/dump.cs:405012:	public const SocketError HostDown = 10064;
+.work/dumper-output/dump.cs:405013:	public const SocketError HostUnreachable = 10065;
+.work/dumper-output/dump.cs:405014:	public const SocketError ProcessLimit = 10067;
+.work/dumper-output/dump.cs:405015:	public const SocketError SystemNotReady = 10091;
+.work/dumper-output/dump.cs:405016:	public const SocketError VersionNotSupported = 10092;
+.work/dumper-output/dump.cs:405017:	public const SocketError NotInitialized = 10093;
+.work/dumper-output/dump.cs:405018:	public const SocketError Disconnecting = 10101;
+.work/dumper-output/dump.cs:405019:	public const SocketError TypeNotFound = 10109;
+.work/dumper-output/dump.cs:405020:	public const SocketError HostNotFound = 11001;
+.work/dumper-output/dump.cs:405021:	public const SocketError TryAgain = 11002;
+.work/dumper-output/dump.cs:405022:	public const SocketError NoRecovery = 11003;
+.work/dumper-output/dump.cs:405023:	public const SocketError NoData = 11004;
+.work/dumper-output/dump.cs:405024:	public const SocketError IOPending = 997;
+.work/dumper-output/dump.cs:405025:	public const SocketError OperationAborted = 995;
+.work/dumper-output/dump.cs:405028:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405030:public enum SocketFlags // TypeDefIndex: 5944
+.work/dumper-output/dump.cs:405034:	public const SocketFlags None = 0;
+.work/dumper-output/dump.cs:405035:	public const SocketFlags OutOfBand = 1;
+.work/dumper-output/dump.cs:405036:	public const SocketFlags Peek = 2;
+.work/dumper-output/dump.cs:405037:	public const SocketFlags DontRoute = 4;
+.work/dumper-output/dump.cs:405038:	public const SocketFlags MaxIOVectorLength = 16;
+.work/dumper-output/dump.cs:405039:	public const SocketFlags Truncated = 256;
+.work/dumper-output/dump.cs:405040:	public const SocketFlags ControlDataTruncated = 512;
+.work/dumper-output/dump.cs:405041:	public const SocketFlags Broadcast = 1024;
+.work/dumper-output/dump.cs:405042:	public const SocketFlags Multicast = 2048;
+.work/dumper-output/dump.cs:405043:	public const SocketFlags Partial = 32768;
+.work/dumper-output/dump.cs:405046:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405047:public enum SocketOptionLevel // TypeDefIndex: 5945
+.work/dumper-output/dump.cs:405051:	public const SocketOptionLevel Socket = 65535;
+.work/dumper-output/dump.cs:405052:	public const SocketOptionLevel IP = 0;
+.work/dumper-output/dump.cs:405053:	public const SocketOptionLevel IPv6 = 41;
+.work/dumper-output/dump.cs:405054:	public const SocketOptionLevel Tcp = 6;
+.work/dumper-output/dump.cs:405055:	public const SocketOptionLevel Udp = 17;
+.work/dumper-output/dump.cs:405058:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405059:public enum SocketOptionName // TypeDefIndex: 5946
+.work/dumper-output/dump.cs:405063:	public const SocketOptionName Debug = 1;
+.work/dumper-output/dump.cs:405064:	public const SocketOptionName AcceptConnection = 2;
+.work/dumper-output/dump.cs:405065:	public const SocketOptionName ReuseAddress = 4;
+.work/dumper-output/dump.cs:405066:	public const SocketOptionName KeepAlive = 8;
+.work/dumper-output/dump.cs:405067:	public const SocketOptionName DontRoute = 16;
+.work/dumper-output/dump.cs:405068:	public const SocketOptionName Broadcast = 32;
+.work/dumper-output/dump.cs:405069:	public const SocketOptionName UseLoopback = 64;
+.work/dumper-output/dump.cs:405070:	public const SocketOptionName Linger = 128;
+.work/dumper-output/dump.cs:405071:	public const SocketOptionName OutOfBandInline = 256;
+.work/dumper-output/dump.cs:405072:	public const SocketOptionName DontLinger = -129;
+.work/dumper-output/dump.cs:405073:	public const SocketOptionName ExclusiveAddressUse = -5;
+.work/dumper-output/dump.cs:405074:	public const SocketOptionName SendBuffer = 4097;
+.work/dumper-output/dump.cs:405075:	public const SocketOptionName ReceiveBuffer = 4098;
+.work/dumper-output/dump.cs:405076:	public const SocketOptionName SendLowWater = 4099;
+.work/dumper-output/dump.cs:405077:	public const SocketOptionName ReceiveLowWater = 4100;
+.work/dumper-output/dump.cs:405078:	public const SocketOptionName SendTimeout = 4101;
+.work/dumper-output/dump.cs:405079:	public const SocketOptionName ReceiveTimeout = 4102;
+.work/dumper-output/dump.cs:405080:	public const SocketOptionName Error = 4103;
+.work/dumper-output/dump.cs:405081:	public const SocketOptionName Type = 4104;
+.work/dumper-output/dump.cs:405082:	public const SocketOptionName ReuseUnicastPort = 12295;
+.work/dumper-output/dump.cs:405083:	public const SocketOptionName MaxConnections = 2147483647;
+.work/dumper-output/dump.cs:405084:	public const SocketOptionName IPOptions = 1;
+.work/dumper-output/dump.cs:405085:	public const SocketOptionName HeaderIncluded = 2;
+.work/dumper-output/dump.cs:405086:	public const SocketOptionName TypeOfService = 3;
+.work/dumper-output/dump.cs:405087:	public const SocketOptionName IpTimeToLive = 4;
+.work/dumper-output/dump.cs:405088:	public const SocketOptionName MulticastInterface = 9;
+.work/dumper-output/dump.cs:405089:	public const SocketOptionName MulticastTimeToLive = 10;
+.work/dumper-output/dump.cs:405090:	public const SocketOptionName MulticastLoopback = 11;
+.work/dumper-output/dump.cs:405091:	public const SocketOptionName AddMembership = 12;
+.work/dumper-output/dump.cs:405092:	public const SocketOptionName DropMembership = 13;
+.work/dumper-output/dump.cs:405093:	public const SocketOptionName DontFragment = 14;
+.work/dumper-output/dump.cs:405094:	public const SocketOptionName AddSourceMembership = 15;
+.work/dumper-output/dump.cs:405095:	public const SocketOptionName DropSourceMembership = 16;
+.work/dumper-output/dump.cs:405096:	public const SocketOptionName BlockSource = 17;
+.work/dumper-output/dump.cs:405097:	public const SocketOptionName UnblockSource = 18;
+.work/dumper-output/dump.cs:405098:	public const SocketOptionName PacketInformation = 19;
+.work/dumper-output/dump.cs:405099:	public const SocketOptionName HopLimit = 21;
+.work/dumper-output/dump.cs:405100:	public const SocketOptionName IPProtectionLevel = 23;
+.work/dumper-output/dump.cs:405101:	public const SocketOptionName IPv6Only = 27;
+.work/dumper-output/dump.cs:405102:	public const SocketOptionName NoDelay = 1;
+.work/dumper-output/dump.cs:405103:	public const SocketOptionName BsdUrgent = 2;
+.work/dumper-output/dump.cs:405104:	public const SocketOptionName Expedited = 2;
+.work/dumper-output/dump.cs:405105:	public const SocketOptionName NoChecksum = 1;
+.work/dumper-output/dump.cs:405106:	public const SocketOptionName ChecksumCoverage = 20;
+.work/dumper-output/dump.cs:405107:	public const SocketOptionName UpdateAcceptContext = 28683;
+.work/dumper-output/dump.cs:405108:	public const SocketOptionName UpdateConnectContext = 28688;
+.work/dumper-output/dump.cs:405111:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405112:public enum SocketShutdown // TypeDefIndex: 5947
+.work/dumper-output/dump.cs:405116:	public const SocketShutdown Receive = 0;
+.work/dumper-output/dump.cs:405117:	public const SocketShutdown Send = 1;
+.work/dumper-output/dump.cs:405118:	public const SocketShutdown Both = 2;
+.work/dumper-output/dump.cs:405121:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405122:public enum SocketType // TypeDefIndex: 5948
+.work/dumper-output/dump.cs:405126:	public const SocketType Stream = 1;
+.work/dumper-output/dump.cs:405127:	public const SocketType Dgram = 2;
+.work/dumper-output/dump.cs:405128:	public const SocketType Raw = 3;
+.work/dumper-output/dump.cs:405129:	public const SocketType Rdm = 4;
+.work/dumper-output/dump.cs:405130:	public const SocketType Seqpacket = 5;
+.work/dumper-output/dump.cs:405131:	public const SocketType Unknown = -1;
+.work/dumper-output/dump.cs:405134:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405138:	private Socket m_ClientSocket; // 0x10
+.work/dumper-output/dump.cs:405145:	public Socket Client { get; set; }
+.work/dumper-output/dump.cs:405146:	public bool Connected { get; }
+.work/dumper-output/dump.cs:405160:	internal void .ctor(Socket acceptedSocket) { }
+.work/dumper-output/dump.cs:405163:	public Socket get_Client() { }
+.work/dumper-output/dump.cs:405166:	public void set_Client(Socket value) { }
+.work/dumper-output/dump.cs:405169:	public bool get_Connected() { }
+.work/dumper-output/dump.cs:405172:	public void Connect(string hostname, int port) { }
+.work/dumper-output/dump.cs:405175:	public void Connect(IPEndPoint remoteEP) { }
+.work/dumper-output/dump.cs:405205:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405209:	private IPEndPoint m_ServerSocketEP; // 0x10
+.work/dumper-output/dump.cs:405210:	private Socket m_ServerSocket; // 0x18
+.work/dumper-output/dump.cs:405215:	public Socket Server { get; }
+.work/dumper-output/dump.cs:405226:	public Socket get_Server() { }
+.work/dumper-output/dump.cs:405241:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405248:	public const TransmitFileOptions Disconnect = 1;
+.work/dumper-output/dump.cs:405249:	public const TransmitFileOptions ReuseSocket = 2;
+.work/dumper-output/dump.cs:405255:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405260:	private Socket m_ClientSocket; // 0x10
+.work/dumper-output/dump.cs:405268:	public Socket Client { get; set; }
+.work/dumper-output/dump.cs:405287:	public Socket get_Client() { }
+.work/dumper-output/dump.cs:405290:	public void set_Client(Socket value) { }
+.work/dumper-output/dump.cs:405317:	public int Send(byte[] dgram, int bytes, IPEndPoint endPoint) { }
+.work/dumper-output/dump.cs:405320:	public IAsyncResult BeginSend(byte[] datagram, int bytes, IPEndPoint endPoint, AsyncCallback requestCallback, object state) { }
+.work/dumper-output/dump.cs:405329:	public byte[] EndReceive(IAsyncResult asyncResult, ref IPEndPoint remoteEP) { }
+.work/dumper-output/dump.cs:405332:	public Task<int> SendAsync(byte[] datagram, int bytes, IPEndPoint endPoint) { }
+.work/dumper-output/dump.cs:405338:	private void createClientSocket() { }
+.work/dumper-output/dump.cs:405349:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405354:	private IPEndPoint m_remoteEndPoint; // 0x8
+.work/dumper-output/dump.cs:405358:	public IPEndPoint RemoteEndPoint { get; }
+.work/dumper-output/dump.cs:405363:	public void .ctor(byte[] buffer, IPEndPoint remoteEndPoint) { }
+.work/dumper-output/dump.cs:405369:	public IPEndPoint get_RemoteEndPoint() { }
+.work/dumper-output/dump.cs:405381:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405382:internal sealed class SafeSocketHandle : SafeHandleMinusOneIsInvalid // TypeDefIndex: 5954
+.work/dumper-output/dump.cs:405388:	private const int SOCKET_CLOSED = 10004;
+.work/dumper-output/dump.cs:405413:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405414:public class SocketAsyncEventArgs : EventArgs, IDisposable // TypeDefIndex: 5955
+.work/dumper-output/dump.cs:405419:	private EndPoint remote_ep; // 0x18
+.work/dumper-output/dump.cs:405420:	private Socket current_socket; // 0x20
+.work/dumper-output/dump.cs:405421:	internal SocketAsyncResult socket_async_result; // 0x28
+.work/dumper-output/dump.cs:405423:	private Exception <ConnectByNameError>k__BackingField; // 0x30
+.work/dumper-output/dump.cs:405425:	private Socket <AcceptSocket>k__BackingField; // 0x38
+.work/dumper-output/dump.cs:405429:	private bool <DisconnectReuseSocket>k__BackingField; // 0x44
+.work/dumper-output/dump.cs:405431:	private SocketAsyncOperation <LastOperation>k__BackingField; // 0x48
+.work/dumper-output/dump.cs:405441:	private SocketError <SocketError>k__BackingField; // 0x70
+.work/dumper-output/dump.cs:405443:	private SocketFlags <SocketFlags>k__BackingField; // 0x74
+.work/dumper-output/dump.cs:405447:	private EventHandler<SocketAsyncEventArgs> Completed; // 0x80
+.work/dumper-output/dump.cs:405456:	public Socket AcceptSocket { get; set; }
+.work/dumper-output/dump.cs:405458:	private SocketAsyncOperation LastOperation { set; }
+.work/dumper-output/dump.cs:405459:	public EndPoint RemoteEndPoint { set; }
+.work/dumper-output/dump.cs:405462:	public SocketError SocketError { get; set; }
+.work/dumper-output/dump.cs:405463:	public SocketFlags SocketFlags { set; }
+.work/dumper-output/dump.cs:405465:	internal Socket CurrentSocket { get; }
+.work/dumper-output/dump.cs:405475:	public Socket get_AcceptSocket() { }
+.work/dumper-output/dump.cs:405479:	public void set_AcceptSocket(Socket value) { }
+.work/dumper-output/dump.cs:405491:	private void set_LastOperation(SocketAsyncOperation value) { }
+.work/dumper-output/dump.cs:405494:	public void set_RemoteEndPoint(EndPoint value) { }
+.work/dumper-output/dump.cs:405502:	public SocketError get_SocketError() { }
+.work/dumper-output/dump.cs:405506:	public void set_SocketError(SocketError value) { }
+.work/dumper-output/dump.cs:405510:	public void set_SocketFlags(SocketFlags value) { }
+.work/dumper-output/dump.cs:405539:	internal Socket get_CurrentSocket() { }
+.work/dumper-output/dump.cs:405542:	internal void SetCurrentSocket(Socket socket) { }
+.work/dumper-output/dump.cs:405545:	internal void SetLastOperation(SocketAsyncOperation op) { }
+.work/dumper-output/dump.cs:405551:	protected virtual void OnCompleted(SocketAsyncEventArgs e) { }
+.work/dumper-output/dump.cs:405572:private sealed class SocketAsyncResult.<>c // TypeDefIndex: 5956
+.work/dumper-output/dump.cs:405575:	public static readonly SocketAsyncResult.<>c <>9; // 0x0
+.work/dumper-output/dump.cs:405590:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405591:internal sealed class SocketAsyncResult : IOAsyncResult // TypeDefIndex: 5957
+.work/dumper-output/dump.cs:405594:	public Socket socket; // 0x30
+.work/dumper-output/dump.cs:405595:	public SocketOperation operation; // 0x38
+.work/dumper-output/dump.cs:405597:	public EndPoint EndPoint; // 0x48
+.work/dumper-output/dump.cs:405601:	public SocketFlags SockFlags; // 0x68
+.work/dumper-output/dump.cs:405602:	public Socket AcceptSocket; // 0x70
+.work/dumper-output/dump.cs:405606:	public bool ReuseSocket; // 0x90
+.work/dumper-output/dump.cs:405608:	public Socket AcceptedSocket; // 0x98
+.work/dumper-output/dump.cs:405615:	public SocketError ErrorCode { get; }
+.work/dumper-output/dump.cs:405626:	public void Init(Socket socket, AsyncCallback callback, object state, SocketOperation operation) { }
+.work/dumper-output/dump.cs:405629:	public void .ctor(Socket socket, AsyncCallback callback, object state, SocketOperation operation) { }
+.work/dumper-output/dump.cs:405632:	public SocketError get_ErrorCode() { }
+.work/dumper-output/dump.cs:405656:	public void Complete(Socket s) { }
+.work/dumper-output/dump.cs:405659:	public void Complete(Socket s, int total) { }
+.work/dumper-output/dump.cs:405662:// Namespace: System.Net.Sockets
+.work/dumper-output/dump.cs:405663:internal enum SocketOperation // TypeDefIndex: 5958
+.work/dumper-output/dump.cs:405667:	public const SocketOperation Accept = 0;
+.work/dumper-output/dump.cs:405668:	public const SocketOperation Connect = 1;
+.work/dumper-output/dump.cs:405669:	public const SocketOperation Receive = 2;
+.work/dumper-output/dump.cs:405670:	public const SocketOperation ReceiveFrom = 3;
+.work/dumper-output/dump.cs:405671:	public const SocketOperation Send = 4;
+.work/dumper-output/dump.cs:405672:	public const SocketOperation SendTo = 5;
+.work/dumper-output/dump.cs:405673:	public const SocketOperation RecvJustCallback = 6;
+.work/dumper-output/dump.cs:405674:	public const SocketOperation SendJustCallback = 7;
+.work/dumper-output/dump.cs:405675:	public const SocketOperation Disconnect = 8;
+.work/dumper-output/dump.cs:405676:	public const SocketOperation AcceptReceive = 9;
+.work/dumper-output/dump.cs:405677:	public const SocketOperation ReceiveGeneric = 10;
+.work/dumper-output/dump.cs:405678:	public const SocketOperation SendGeneric = 11;
+.work/dumper-output/dump.cs:406098:public sealed class ConnectionManagementElement : ConfigurationElement // TypeDefIndex: 5982
+.work/dumper-output/dump.cs:406103:[ConfigurationCollection(typeof(ConnectionManagementElement))]
+.work/dumper-output/dump.cs:406104:public sealed class ConnectionManagementElementCollection : ConfigurationElementCollection // TypeDefIndex: 5983
+.work/dumper-output/dump.cs:406113:public sealed class ConnectionManagementSection : ConfigurationSection // TypeDefIndex: 5984
+.work/dumper-output/dump.cs:406245:public sealed class SocketElement : ConfigurationElement // TypeDefIndex: 5993
+.work/dumper-output/dump.cs:422754:	private NetworkManager _networkManagerPrefab; // 0x60
+.work/dumper-output/dump.cs:422755:	private NetworkManager _networkManager; // 0x68
+.work/dumper-output/dump.cs:423209:public class CanvasNetworkManagerHUD : MonoBehaviour // TypeDefIndex: 6335
+.work/dumper-output/dump.cs:423256:	private void ShowConnectingStatus() { }
+.work/dumper-output/dump.cs:423465:	public NetworkConnectionToClient conn; // 0x28
+.work/dumper-output/dump.cs:423505:	public static void RespawnPlayer(bool respawn, byte respawnTime, NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:423509:	public static IEnumerator DoRespawn(bool respawn, byte respawnTime, NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:424185:	protected static void InvokeUserCode_CmdShoot(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:424191:	protected static void InvokeUserCode_RpcShoot(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:425613:	private void ShowConnectingStatus() { }
+.work/dumper-output/dump.cs:425845:	protected static void InvokeUserCode_RpcKill(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426076:	protected static void InvokeUserCode_CmdFlashLight(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426082:	protected static void InvokeUserCode_CmdShoot__GameObject(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426088:	protected static void InvokeUserCode_RpcShoot(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426094:	protected static void InvokeUserCode_CmdRespawnPlayer(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426100:	protected static void InvokeUserCode_RpcKill(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426265:	protected static void InvokeUserCode_CmdFire(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426271:	protected static void InvokeUserCode_RpcOnFire(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426285:public class AuthorityNetworkManager : NetworkManager // TypeDefIndex: 6421
+.work/dumper-output/dump.cs:426290:	public override void OnServerDisconnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:426418:	protected static void InvokeUserCode_CmdAssignAuthority__NetworkIdentity(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426424:	protected static void InvokeUserCode_CmdRemoveAuthority__NetworkIdentity(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426501:	private void CmdTakeControl(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:426532:	protected void UserCode_CmdTakeControl__NetworkConnectionToClient(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:426535:	protected static void InvokeUserCode_CmdTakeControl__NetworkConnectionToClient(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426541:	protected static void InvokeUserCode_CmdReleaseControl(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426615:	protected static void InvokeUserCode_CmdFire(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426621:	protected static void InvokeUserCode_RpcOnFire(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:426635:public class TankTheftAutoNetMan : NetworkManager // TypeDefIndex: 6427
+.work/dumper-output/dump.cs:426640:	public override void OnServerDisconnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:426863:	public override bool OnRoomServerSceneLoadedForPlayer(NetworkConnectionToClient conn, GameObject roomPlayer, GameObject gamePlayer) { }
+.work/dumper-output/dump.cs:427257:public class RigidbodyBenchmarkNetworkManager : NetworkManager // TypeDefIndex: 6444
+.work/dumper-output/dump.cs:427306:private sealed class NetworkManagerPong.<>c // TypeDefIndex: 6446
+.work/dumper-output/dump.cs:427309:	public static readonly NetworkManagerPong.<>c <>9; // 0x0
+.work/dumper-output/dump.cs:427326:public class NetworkManagerPong : NetworkManager // TypeDefIndex: 6447
+.work/dumper-output/dump.cs:427336:	public override void OnServerAddPlayer(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427339:	public override void OnServerDisconnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427365:public class PlayerTestNetMan : NetworkManager // TypeDefIndex: 6449
+.work/dumper-output/dump.cs:427412:	public override void OnServerConnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427415:	public override void OnServerReady(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427418:	public override void OnServerAddPlayer(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427421:	public override void OnServerDisconnect(NetworkConnectionToClient conn) { }
+.work/dumper-output/dump.cs:427424:	public override void OnServerError(NetworkConnectionToClient conn, TransportError transportError, string message) { }
+.work/dumper-output/dump.cs:427427:	public override void OnServerTransportException(NetworkConnectionToClient conn, Exception exception) { }
+.work/dumper-output/dump.cs:427430:	public override void OnClientConnect() { }
+.work/dumper-output/dump.cs:427433:	public override void OnClientDisconnect() { }
+.work/dumper-output/dump.cs:427809:	protected static void InvokeUserCode_CmdChangeEquippedItem__EquippedItem(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:427815:	protected static void InvokeUserCode_CmdUseItem(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:427821:	protected static void InvokeUserCode_CmdAddUsages__Byte(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
+.work/dumper-output/dump.cs:427827:	protected static void InvokeUserCode_CmdResetUsages(NetworkBehaviour obj, NetworkReader reader, NetworkConnectionToClient senderConnection) { }
