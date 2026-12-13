@@ -21,7 +21,7 @@ jobs:
       - name: Install .NET and utilities
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Download latest LAC XAPK
         shell: bash
@@ -137,7 +137,7 @@ jobs:
               'embedded_apk_obb_count': containers,
               'selected_unity_files': selected,
               'errors': errors,
-              'il2cpp_dump_status': 'ready' if can_dump else 'not_run_missing_or_nonstandard_inputs',
+              'il2cpp_dump_status': 'ready_for_metadata_v39_dumper' if can_dump else 'not_run_missing_or_nonstandard_inputs',
               'note': 'Only standard, directly readable IL2CPP inputs are passed to Il2CppDumper. Protected/encrypted inputs are reported, not bypassed.'
           }
           (report_dir / 'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
@@ -157,43 +157,40 @@ jobs:
           PY
           cat .work/extraction.env >> "$GITHUB_ENV"
 
-      - name: Build Il2CppDumper
+      - name: Build v39-compatible Il2CppDumper CLI
         if: env.CAN_DUMP == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 https://github.com/Perfare/Il2CppDumper.git .work/Il2CppDumper
-          dotnet build .work/Il2CppDumper/Il2CppDumper/Il2CppDumper.csproj \
-            --configuration Release --framework net8.0
-          OUT_DIR=.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0
-          test -f "$OUT_DIR/Il2CppDumper.dll"
-          python3 - <<'PY'
-          import json, pathlib
-          p = pathlib.Path('.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0/config.json')
-          config = json.loads(p.read_text(encoding='utf-8'))
-          config['RequireAnyKey'] = False
-          p.write_text(json.dumps(config, indent=2), encoding='utf-8')
-          PY
+          git clone --depth 1 https://github.com/AndnixSH/Il2CppDumper.git .work/Il2CppDumper
+          dotnet publish .work/Il2CppDumper/Il2CppDumper.CLI/Il2CppDumper.CLI.csproj \
+            --configuration Release --framework net10.0 \
+            --runtime linux-x64 --self-contained false \
+            --output .work/cli
+          test -f .work/cli/Il2CppDumper.dll
+          test -f .work/cli/config.json
 
-      - name: Run standard IL2CPP analysis
+      - name: Run v39-compatible IL2CPP analysis
         if: env.CAN_DUMP == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          DUMPER_DLL="$(find .work/Il2CppDumper/Il2CppDumper/bin/Release -name Il2CppDumper.dll -print -quit)"
-          test -n "$DUMPER_DLL"
           mkdir -p .work/dumper-output
           set +e
-          timeout 180s dotnet "$DUMPER_DLL" \
+          timeout 600s dotnet .work/cli/Il2CppDumper.dll \
             .work/extracted/libil2cpp.so \
             .work/extracted/global-metadata.dat \
-            .work/dumper-output > .work/il2cpp-dumper.log 2>&1
+            .work/dumper-output --fast --no-dummy-dll --threads 2 \
+            > .work/il2cpp-dumper.log 2>&1
           status=$?
           set -e
           cat .work/il2cpp-dumper.log
-          if [ "$status" -ne 0 ]; then
-            echo "Il2CppDumper exited with status $status; preserving diagnostics."
-            cp .work/il2cpp-dumper.log analysis/latest/il2cpp-dumper.log
+          cp .work/il2cpp-dumper.log analysis/latest/il2cpp-dumper.log
+          if [ "$status" -ne 0 ] || [ ! -s .work/dumper-output/dump.cs ]; then
+            echo "v39-compatible Il2CppDumper did not produce dump.cs (exit=$status)."
+            printf '%s\n' "failed" > .work/dump-status
+          else
+            printf '%s\n' "success" > .work/dump-status
           fi
 
       - name: Extract server-discovery references
@@ -205,17 +202,35 @@ jobs:
           {
             echo '# IL2CPP analysis'
             echo
-            echo 'Generated from directly readable IL2CPP binary and metadata.'
+            echo 'Generated from the extracted arm64 IL2CPP binary and Metadata v39.'
             echo
             echo '## Server / multiplayer / networking keyword matches'
             echo
-            rg -n -i -m 500 \
-              'server.?browser|server.?list|server.?data|multiplayer|match.?making|network.?manager|network.?client|room.?list|join.?server|create.?server|endpoint|httpclient|unitywebrequest|websocket' \
-              .work/dumper-output/dump.cs \
-              .work/dumper-output/DummyDll 2>/dev/null || true
+            if [ -s .work/dumper-output/dump.cs ]; then
+              rg -n -i -m 1000 \
+                'server.?browser|server.?list|server.?data|multiplayer|match.?making|network.?manager|network.?client|room.?list|join.?server|create.?server|endpoint|httpclient|unitywebrequest|websocket|socket|connect|api.?url|base.?url' \
+                .work/dumper-output/dump.cs \
+                .work/dumper-output/DummyDll 2>/dev/null || true
+              cp .work/dumper-output/dump.cs analysis/latest/dump.cs
+              cp .work/dumper-output/il2cpp.h analysis/latest/il2cpp.h 2>/dev/null || true
+              cp .work/dumper-output/script.json analysis/latest/script.json 2>/dev/null || true
+              cp .work/dumper-output/stringliteral.json analysis/latest/stringliteral.json 2>/dev/null || true
+              cp .work/dumper-output/il2cpp.h analysis/latest/il2cpp.h 2>/dev/null || true
+            else
+              echo 'No dump.cs was generated. See il2cpp-dumper.log.'
+            fi
           } > analysis/latest/server-discovery-hints.txt
-          cp .work/dumper-output/dump.cs analysis/latest/dump.cs 2>/dev/null || true
-          cp .work/dumper-output/il2cpp.h analysis/latest/il2cpp.h 2>/dev/null || true
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('analysis/latest/report.json')
+          r = json.loads(p.read_text(encoding='utf-8'))
+          status = pathlib.Path('.work/dump-status').read_text().strip() if pathlib.Path('.work/dump-status').exists() else 'not_run'
+          r['il2cpp_dump_status'] = status
+          r['dumper'] = 'AndnixSH/Il2CppDumper CLI (Metadata v39-capable)'
+          r['metadata_version'] = 39
+          r['dump_cs_generated'] = pathlib.Path('analysis/latest/dump.cs').is_file()
+          p.write_text(json.dumps(r, indent=2), encoding='utf-8')
+          PY
 
       - name: Record protected or unavailable input state
         if: env.CAN_DUMP != 'true'
