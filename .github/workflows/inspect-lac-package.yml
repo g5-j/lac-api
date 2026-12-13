@@ -325,7 +325,7 @@ jobs:
           report_path = pathlib.Path('analysis/latest/assetripper-server-list-scan.json')
           patterns = re.compile(
               r'getServerURL|createServerURL|deleteServerURL|ServerListAccess|'
-              r'ServerData\\.php|lacrimesonline|server.?list|https?://',
+              r'ServerData\.php|lacrimesonline|server.?list|https?://',
               re.I
           )
           files_scanned = 0
