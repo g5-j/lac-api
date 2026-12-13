@@ -140,7 +140,7 @@ jobs:
                   readme.append('Standard metadata header: ' + str(item['standard_metadata_header']))
           if not selected:
               readme.append('No IL2CPP files were found in APK/OBB containers.')
-          (report_dir / 'README.md').write_text('\\n'.join(readme) + '\\n', encoding='utf-8')
+          (report_dir / 'README.md').write_text('\n'.join(readme) + '\n', encoding='utf-8')
           with open('.work/extraction.env', 'w', encoding='utf-8') as env:
               env.write('CAN_DUMP=' + ('true' if can_dump else 'false') + '\n')
           print(json.dumps(report, indent=2))
@@ -156,7 +156,7 @@ jobs:
           dotnet build .work/Il2CppDumper/Il2CppDumper/Il2CppDumper.csproj \
             --configuration Release --framework net8.0
           OUT_DIR=.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0
-          test -f \"$OUT_DIR/Il2CppDumper.dll\"
+          test -f "$OUT_DIR/Il2CppDumper.dll"
           python3 - <<'PY'
           import json, pathlib
           p = pathlib.Path('.work/Il2CppDumper/Il2CppDumper/bin/Release/net8.0/config.json')
@@ -172,11 +172,19 @@ jobs:
           set -euo pipefail
           DUMPER_DLL="$(find .work/Il2CppDumper/Il2CppDumper/bin/Release -name Il2CppDumper.dll -print -quit)"
           test -n "$DUMPER_DLL"
-          dotnet "$DUMPER_DLL" \
+          mkdir -p .work/dumper-output
+          set +e
+          timeout 180s dotnet "$DUMPER_DLL" \
             .work/extracted/libil2cpp.so \
             .work/extracted/global-metadata.dat \
-            .work/dumper-output
-          test -d .work/dumper-output
+            .work/dumper-output > .work/il2cpp-dumper.log 2>&1
+          status=$?
+          set -e
+          cat .work/il2cpp-dumper.log
+          if [ "$status" -ne 0 ]; then
+            echo "Il2CppDumper exited with status $status; preserving diagnostics."
+            cp .work/il2cpp-dumper.log analysis/latest/il2cpp-dumper.log
+          fi
 
       - name: Extract server-discovery references
         if: env.CAN_DUMP == 'true'
