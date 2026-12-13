@@ -60,7 +60,7 @@ def main():
     serialized_url_hits = []
     errors = []
 
-    if ROOT.exists():
+    if ROOT and ROOT.exists():
         for path in ROOT.rglob("*"):
             if not path.is_file() or path.suffix.lower() not in {".unity", ".prefab", ".asset"}:
                 continue
