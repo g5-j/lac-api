@@ -4,11 +4,11 @@ import re
 
 ROOT = pathlib.Path(".work/assetripper-export/ExportedProject/Assets")
 OUTPUT = pathlib.Path("analysis/latest/assetripper-serialized-components.json")
-DOC_HEADER = re.compile(r"^--- !u!(\\d+) &(-?\\d+)", re.M)
+DOC_HEADER = re.compile(r"^--- !u!(\d+) &(-?\d+)", re.M)
 GUID_RE = re.compile(r"(?m)^guid: ([0-9a-f]{32})$")
-SCRIPT_RE = re.compile(r"m_Script:\\s*\\{fileID:\\s*(-?\\d+),\\s*guid:\\s*([0-9a-f]{32})")
-GAME_OBJECT_RE = re.compile(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)")
-TARGET_FIELDS = re.compile(r"^\\s*(getServerURL|createServerURL|deleteServerURL|ips)\\s*:", re.I)
+SCRIPT_RE = re.compile(r"m_Script:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([0-9a-f]{32})")
+GAME_OBJECT_RE = re.compile(r"m_GameObject:\s*\{fileID:\s*(-?\d+)")
+TARGET_FIELDS = re.compile(r"^\s*(getServerURL|createServerURL|deleteServerURL|ips)\s*:", re.I)
 SERVER_CONTEXT = re.compile(r"server|browser|multiplayer|online|network|internet|public", re.I)
 PLACEHOLDER_GUIDS = {
     "0000000deadbeef15deadf00d0000000",
@@ -63,7 +63,7 @@ def main():
                     if class_id == 1:
                         name_match = re.search(r"(?m)^  m_Name: (.*)$", body)
                         name = name_match.group(1).strip() if name_match else ""
-                        refs = re.findall(r"(?m)^  - component: \\{fileID: (-?\\d+)\\}", body)
+                        refs = re.findall(r"(?m)^  - component: \{fileID: (-?\d+)\}", body)
                         objects[file_id] = {"name": name, "components": refs, "body": body}
 
                 for class_id, file_id, body in docs:
@@ -130,7 +130,7 @@ def main():
                     guid = script.group(2) if script else None
                     fields = lines_matching(body, TARGET_FIELDS)
                     context_hits = lines_matching(body, SERVER_CONTEXT)
-                    url_lines = lines_matching(body, re.compile(r"https?://|\\.php(?:[?\\s]|$)", re.I))
+                    url_lines = lines_matching(body, re.compile(r"https?://|\.php(?:[?\s]|$)", re.I))
                     if fields or context_hits or url_lines or SERVER_CONTEXT.search(go_name):
                         item = {
                             "file": str(path.relative_to(ROOT)),
@@ -155,7 +155,7 @@ def main():
                                 "field": field["text"]
                             })
                     for line_no, line in enumerate(body.splitlines(), 1):
-                        if re.search(r"https?://|\\.php(?:[?\\s]|$)", line, re.I):
+                        if re.search(r"https?://|\.php(?:[?\s]|$)", line, re.I):
                             serialized_url_hits.append({
                                 "file": str(path.relative_to(ROOT)),
                                 "component_file_id": file_id,
@@ -166,7 +166,7 @@ def main():
 
                 for class_id, file_id, body in docs:
                     if class_id == 1001:
-                        source_guid = re.search(r"m_SourcePrefab:.*guid:\\s*([0-9a-f]{32})", body)
+                        source_guid = re.search(r"m_SourcePrefab:.*guid:\s*([0-9a-f]{32})", body)
                         if source_guid:
                             related_prefab_instances.append({
                                 "file": str(path.relative_to(ROOT)),
