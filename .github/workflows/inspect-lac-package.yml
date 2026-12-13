@@ -1,0 +1,142 @@
+name: Inspect latest LAC package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download latest XAPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work analysis/latest
+          curl -fL --retry 3 --connect-timeout 30 --max-time 600 \
+            -A 'Mozilla/5.0' \
+            'https://d.apkpure.com/b/XAPK/com.MA.LAC?version=latest' \
+            -o .work/lac-latest.xapk
+          test -s .work/lac-latest.xapk
+          unzip -t .work/lac-latest.xapk
+
+      - name: Inventory Unity binaries
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, pathlib, struct, zipfile
+          from datetime import datetime, timezone
+
+          package = pathlib.Path('.work/lac-latest.xapk')
+          output = pathlib.Path('analysis/latest')
+          output.mkdir(parents=True, exist_ok=True)
+
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+
+          found, errors = [], []
+          apk_count = 0
+          with zipfile.ZipFile(package) as outer:
+              for entry in outer.infolist():
+                  if not entry.filename.lower().endswith('.apk'):
+                      continue
+                  apk_count += 1
+                  try:
+                      with zipfile.ZipFile(io.BytesIO(outer.read(entry))) as apk:
+                          for member in apk.infolist():
+                              name = pathlib.PurePosixPath(member.filename).name
+                              if name not in ('libil2cpp.so', 'global-metadata.dat') or member.is_dir():
+                                  continue
+                              data = apk.read(member)
+                              item = {
+                                  'name': name,
+                                  'apk': entry.filename,
+                                  'size': len(data),
+                                  'sha256': digest(data),
+                              }
+                              if name == 'libil2cpp.so' and data[:4] == b'\\x7fELF' and len(data) >= 20:
+                                  endian = '<' if data[5] == 1 else '>' if data[5] == 2 else None
+                                  machine = struct.unpack(endian + 'H', data[18:20])[0] if endian else None
+                                  item['architecture'] = {183: 'AArch64', 40: 'ARM', 62: 'x86_64', 3: 'x86'}.get(machine, 'unknown')
+                                  item['elf_class'] = {1: '32-bit', 2: '64-bit'}.get(data[4], 'unknown')
+                              if name == 'global-metadata.dat':
+                                  item['magic_hex'] = data[:4].hex()
+                                  item['standard_header'] = data[:4] == bytes.fromhex('af1bb1fa')
+                                  item['version_field'] = struct.unpack('<I', data[4:8])[0] if len(data) >= 8 else None
+                              found.append(item)
+                  except Exception as exc:
+                      errors.append({'apk': entry.filename, 'error': str(exc)})
+
+          report = {
+              'generated_at': datetime.now(timezone.utc).isoformat(),
+              'package': 'com.MA.LAC',
+              'source': 'APKPure latest XAPK URL',
+              'xapk_size': package.stat().st_size,
+              'xapk_sha256': digest(package.read_bytes()),
+              'embedded_apk_count': apk_count,
+              'unity_files': found,
+              'errors': errors,
+              'scope': 'Inventory only. No decryption, patching, or protection bypass. Game binaries are not committed.'
+          }
+          (output / 'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+          lines = [
+              '# LAC package inspection',
+              '',
+              'Generated: ' + report['generated_at'],
+              'XAPK SHA-256: ' + report['xapk_sha256'],
+              'Embedded APKs: ' + str(apk_count),
+              '',
+              '## Unity files'
+          ]
+          if not found:
+              lines.append('No libil2cpp.so or global-metadata.dat found.')
+          for item in found:
+              lines += [
+                  '',
+                  '### ' + item['name'],
+                  'APK: ' + item['apk'],
+                  'Size: ' + str(item['size']),
+                  'SHA-256: ' + item['sha256']
+              ]
+              if 'architecture' in item:
+                  lines.append('Architecture: ' + item['architecture'])
+              if 'magic_hex' in item:
+                  lines.append('Metadata magic: ' + item['magic_hex'])
+                  lines.append('Standard metadata header: ' + str(item['standard_header']))
+                  lines.append('Version field: ' + str(item['version_field']))
+          if errors:
+              lines += ['', '## Errors']
+              lines += [str(e) for e in errors]
+          (output / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Commit inspection report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add analysis/latest/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update LAC package inspection report'
+            git push
+          else
+            echo 'Report is unchanged.'
+          fi
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lac-package-inspection
+          path: analysis/latest/
+          retention-days: 14
+
+      - name: Remove downloaded package
+        if: always()
+        run: rm -rf .work
