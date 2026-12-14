@@ -1,0 +1,67 @@
+name: Experiment - Run LAC in Android Emulator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lac-emulator-experiment
+  cancel-in-progress: false
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Prepare workspace
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          mkdir -p .work/emulator
+
+      - name: Download latest LAC XAPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL='https://d.apkpure.com/b/XAPK/com.MA.LAC?version=latest'
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --connect-timeout 30 --max-time 1800 \
+            --user-agent "$UA" \
+            --header 'Accept: application/vnd.android.package-archive,application/octet-stream,*/*' \
+            --header 'Accept-Language: en-US,en;q=0.9' \
+            --referer 'https://apkpure.com/' \
+            "$URL" --output .work/lac-latest.xapk
+          unzip -t .work/lac-latest.xapk
+
+      - name: Extract split APKs and OBB
+        run: python3 scripts/prepare_lac_emulator.py
+
+      - name: Boot Android 15 emulator and probe LAC
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 4096M
+          heap-size: 512M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 scripts/probe_lac_emulator.py
+
+      - name: Upload emulator experiment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lac-emulator-experiment
+          path: |
+            .work/emulator/
+          if-no-files-found: warn
+          retention-days: 14
