@@ -2,6 +2,13 @@ name: Experiment - Run LAC in Android Emulator
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/experiment-lac-emulator.yml'
+      - 'scripts/prepare_lac_emulator.py'
+      - 'scripts/probe_lac_emulator.py'
 
 permissions:
   contents: read
