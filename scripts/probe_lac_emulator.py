@@ -221,14 +221,12 @@ def main():
 
         root = dump_ui("ui-final.xml")
         REPORT["visible_ui_text"] = visible_text(root)
-        code, screenshot = adb("exec-out", "screencap", "-p", timeout=30)
-        if code == 0:
-            (ROOT / "screen-final.png").write_bytes(
-                subprocess.run(
-                    ["adb", "exec-out", "screencap", "-p"],
-                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30
-                ).stdout
-            )
+        screenshot = subprocess.run(
+            ["adb", "exec-out", "screencap", "-p"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30
+        )
+        if screenshot.returncode == 0 and screenshot.stdout:
+            (ROOT / "screen-final.png").write_bytes(screenshot.stdout)
 
         log_code, logcat = adb("logcat", "-d", "-t", "12000", timeout=60)
         selected = [
