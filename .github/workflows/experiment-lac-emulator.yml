@@ -20,6 +20,8 @@ concurrency:
 jobs:
   emulator:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_I_WANT_MY_TCG: yes
     timeout-minutes: 40
     steps:
       - name: Checkout project
