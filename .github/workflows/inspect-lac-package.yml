@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/inspect-lac-package.yml'
       - 'scripts/scan_unity_serverlist.py'
+      - 'scripts/dump_unitydata_serverlist.py'
+      - 'scripts/disassemble_lac_server_methods.py'
 
 permissions:
   contents: write
@@ -27,7 +29,9 @@ jobs:
       - name: Install .NET and utilities
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |
+            9.0.x
+            10.0.x
 
       - name: Download latest LAC XAPK
         shell: bash
@@ -209,6 +213,26 @@ jobs:
           } | sort -u > analysis/latest/unity-asset-string-hits.txt
           echo "Candidate string hits: $(wc -l < analysis/latest/unity-asset-string-hits.txt)"
           sed -n '1,500p' analysis/latest/unity-asset-string-hits.txt
+
+      - name: Dump original Unity SerializedFiles with UnityDataTool
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/unitydatatool
+          URL='https://github.com/Unity-Technologies/UnityDataTools/releases/download/v2.6.0/UnityDataTool-linux-x64.zip'
+          SHA256='d15387bfff9fd07be3e0c682d19c9061e7a8445016baab09458535367e3fccf1'
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 --max-time 600 "$URL" --output .work/unitydatatool.zip
+          echo "$SHA256  .work/unitydatatool.zip" | sha256sum --check
+          unzip -q .work/unitydatatool.zip -d .work/unitydatatool
+          UNITY_DATA_TOOL="$(find .work/unitydatatool -type f -name 'UnityDataTool' -print -quit)"
+          if [ -z "$UNITY_DATA_TOOL" ]; then
+            echo 'UnityDataTool executable was not found in the official release archive.' >&2
+            find .work/unitydatatool -maxdepth 3 -type f -print
+            exit 1
+          fi
+          chmod +x "$UNITY_DATA_TOOL"
+          "$UNITY_DATA_TOOL" --help | head -n 80 || true
+          python3 scripts/dump_unitydata_serverlist.py "$UNITY_DATA_TOOL"
 
       - name: Parse Unity serialized assets with UnityPy
         shell: bash
@@ -420,6 +444,18 @@ jobs:
             printf '%s\n' "failed" > .work/dump-status
           else
             printf '%s\n' "success" > .work/dump-status
+          fi
+
+      - name: Disassemble native ServerListAccess methods
+        if: env.CAN_DUMP == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check capstone pyelftools
+          if [ -s .work/dumper-output/dump.cs ]; then
+            python3 scripts/disassemble_lac_server_methods.py
+          else
+            echo 'Skipped ARM64 disassembly: dump.cs was not generated.'
           fi
 
       - name: Extract server-discovery references
