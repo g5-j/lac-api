@@ -451,9 +451,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install --disable-pip-version-check capstone pyelftools
+          python3 -m venv .work/analysis-venv
+          .work/analysis-venv/bin/python -m pip install --disable-pip-version-check capstone pyelftools
           if [ -s .work/dumper-output/dump.cs ]; then
-            python3 scripts/disassemble_lac_server_methods.py
+            .work/analysis-venv/bin/python scripts/disassemble_lac_server_methods.py
           else
             echo 'Skipped ARM64 disassembly: dump.cs was not generated.'
           fi
