@@ -1,0 +1,74 @@
+{
+  "tool": "Unity Technologies UnityDataTool v2.6.0",
+  "input_root": ".work/unity-assets",
+  "candidate_files": 9,
+  "successful_dumps": 0,
+  "dump_records": [
+    {
+      "source": "assets/bin/Data/sharedassets2.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets2.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/sharedassets3.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets3.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/sharedassets6.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets6.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/sharedassets5.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets5.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/sharedassets1.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets1.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/resources.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/resources.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/data.unity3d",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "a, so this file cannot be dumped.\nError: \"level7\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"sharedassets8.assets\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"level8\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"sharedassets9.assets\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"level9\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"sharedassets10.assets\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"level10\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\nError: \"resources.assets\" has no TypeTrees. The dump command needs TypeTrees to interpret the serialized object data, so this file cannot be dumped.\n",
+      "stdout_tail": "edassets3.assets.resS 12814160 None\nProcessing level3 242516 SerializedFile\nProcessing sharedassets4.assets 1732724 SerializedFile\nProcessing sharedassets4.assets.resS 8192544 None\nProcessing level4 453508 SerializedFile\nProcessing sharedassets5.assets 428880 SerializedFile\nProcessing sharedassets5.assets.resS 124148928 None\nProcessing level5 369140 SerializedFile\nProcessing sharedassets6.assets 2039824 SerializedFile\nProcessing sharedassets6.assets.resS 24861520 None\nProcessing level6 342532 SerializedFile\nProcessing sharedassets7.assets 3171132 SerializedFile\nProcessing sharedassets7.assets.resS 19033280 None\nProcessing level7 618244 SerializedFile\nProcessing sharedassets8.assets 12443056 SerializedFile\nProcessing sharedassets8.assets.resS 33643600 None\nProcessing level8 21700612 SerializedFile\nProcessing sharedassets9.assets 165948 SerializedFile\nProcessing sharedassets9.assets.resS 8891584 None\nProcessing level9 229540 SerializedFile\nProcessing sharedassets10.assets 9610464 SerializedFile\nProcessing sharedassets10.assets.resS 74900384 None\nProcessing level10 380024 SerializedFile\nProcessing resources.assets 19778304 SerializedFile\nProcessing resources.assets.resS 41888960 None\n"
+    },
+    {
+      "source": "assets/bin/Data/sharedassets8.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets8.resource\n",
+      "stdout_tail": ""
+    },
+    {
+      "source": "assets/bin/Data/sharedassets10.resource",
+      "returncode": 1,
+      "output_files": 0,
+      "stderr_tail": "Error: The file does not appear to be a valid Unity SerializedFile or Unity Archive.\nFile: /home/runner/work/lac-api/lac-api/.work/unity-assets/assets/bin/Data/sharedassets10.resource\n",
+      "stdout_tail": ""
+    }
+  ],
+  "match_count": 0,
+  "matches": [],
+  "interpretation": "UnityDataTool native SerializedFile and AssetBundle dumps were searched for ServerListAccess fields and endpoint-like values. A text match is a candidate only; it must be tied to the correct MonoBehaviour instance."
+}
